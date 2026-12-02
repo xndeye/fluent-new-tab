@@ -9,8 +9,6 @@
 import {
   Shortcut,
   ThemeMode,
-  WeatherUnit,
-  CityData,
   WallpaperSource,
   WallpaperType,
   WallpaperCacheEntry,
@@ -84,26 +82,6 @@ export let clearSearchEnabled = localStorage.getItem('clearSearchEnabled') === '
 export let compactBarEnabled = localStorage.getItem('compactBarEnabled') === 'true';
 export let voiceSearchEnabled = localStorage.getItem('voiceSearchEnabled') === 'true';
 
-export const CACHE_KEY = 'fluent_weather_cache';
-export const CITY_KEY = 'fluent_city_data';
-export const CACHE_DURATION = 3600000;
-
-export let weatherEnabled = localStorage.getItem('weatherEnabled') === 'true';
-export let weatherAlertsEnabled = localStorage.getItem('weatherAlertsEnabled') === 'true';
-export let weatherUnit = (localStorage.getItem('weatherUnit') || 'c') as WeatherUnit;
-export let currentCityData: CityData = {
-  name: 'New York',
-  lat: 40.71,
-  lon: -74.01,
-};
-
-try {
-  const saved = localStorage.getItem(CITY_KEY);
-  if (saved) currentCityData = JSON.parse(saved) as CityData;
-} catch (e) {
-  console.error('Error reading saved city');
-}
-
 export let launcherEnabled = localStorage.getItem('launcherEnabled') === 'true';
 export let currentProvider = localStorage.getItem('launcherProvider') || 'microsoft';
 
@@ -175,18 +153,6 @@ export function setCompactBarEnabled(val: any) {
 }
 export function setVoiceSearchEnabled(val: any) {
   voiceSearchEnabled = val;
-}
-export function setWeatherEnabled(val: any) {
-  weatherEnabled = val;
-}
-export function setWeatherAlertsEnabled(val: any) {
-  weatherAlertsEnabled = val;
-}
-export function setWeatherUnit(val: any) {
-  weatherUnit = val;
-}
-export function setCurrentCityData(val: any) {
-  currentCityData = val;
 }
 export function setLauncherEnabled(val: any) {
   launcherEnabled = val;

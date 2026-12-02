@@ -31,6 +31,7 @@ const APP_KEYS = [
   'compactBarEnabled',
   'voiceSearchEnabled',
   'weatherUnit',
+  'weatherRoute',
   'wallpaperEnabled',
   'wallpaperSource',
   'wallpaperType',

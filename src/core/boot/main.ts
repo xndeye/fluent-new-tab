@@ -17,12 +17,12 @@ import {
 } from '@/core/boot/theme';
 import { bootWallpaper, isWallpaperCacheValid, getActiveWallpaperKey } from '@/core/boot/wallpaper-render';
 import { initDisplayWidget } from '@/core/boot/display';
-import { refreshHitokotoIfStale } from '@/core/boot/hitokoto';
+import { initHitokoto } from '@/core/boot/hitokoto';
+import { initWeather, refreshWeather } from '@/core/boot/weather-render';
 import { renderShortcutsGrid } from '@/core/boot/shortcuts-render';
 import { engines } from '@/core/boot/search-engines';
 import { applyGoogleSearchParams } from '@/core/boot/search';
-import { renderWeatherWidget } from '@/core/boot/weather-render';
-import { Shortcut } from '@/core/shared/types';
+import type { Shortcut } from '@/core/shared/types';
 import { initTabCustomization } from '@/core/ui/tab-customization';
 import { initLocalization } from '@/core/ui/localization';
 import { initBasicSearchUI } from '@/core/boot/search';
@@ -121,62 +121,11 @@ function triggerShortcutsRender(): void {
   });
 }
 
-async function fetchWeatherLogic(forceUpdate = false): Promise<void> {
-  if (!state.currentCityData) return;
-
-  const { fetchWeatherData, fetchCityData, renderWeatherAlertWidget } =
-    await import('@/core/lazy/providers/weather-api');
-  let city = state.currentCityData;
-
-  if (forceUpdate && city.name && (!city.lat || !city.lon)) {
-    const found = await fetchCityData(city.name);
-    if (found) {
-      city = found;
-      state.setCurrentCityData(city);
-      localStorage.setItem(state.CITY_KEY, JSON.stringify(city));
-    }
-  }
-
-  if (!city.lat || !city.lon) return;
-
-  const data = await fetchWeatherData(city);
-  if (data) {
-    if (forceUpdate) {
-      localStorage.setItem(state.CACHE_KEY, JSON.stringify({ timestamp: Date.now(), city: city.name, data }));
-    }
-    renderWeatherWidget(data, state.weatherUnit, city, {
-      weatherCity: refs.weatherCity,
-      weatherTemp: refs.weatherTemp,
-      weatherIcon: refs.weatherIcon,
-      weatherWidget: refs.weatherWidget,
-    });
-    renderWeatherAlertWidget();
-  }
-}
-
-async function initWeatherLogic(): Promise<void> {
-  const cachedString = localStorage.getItem(state.CACHE_KEY);
-  if (cachedString) {
-    try {
-      const cached = JSON.parse(cachedString);
-      if (Date.now() - cached.timestamp < state.CACHE_DURATION && cached.city === state.currentCityData.name) {
-        renderWeatherWidget(cached.data, state.weatherUnit, state.currentCityData, {
-          weatherCity: refs.weatherCity,
-          weatherTemp: refs.weatherTemp,
-          weatherIcon: refs.weatherIcon,
-          weatherWidget: refs.weatherWidget,
-        });
-        import('@/core/lazy/providers/weather-api').then((m) => m.renderWeatherAlertWidget());
-        return;
-      }
-    } catch {}
-  }
-  await fetchWeatherLogic();
-}
-
 async function bootCritical(): Promise<void> {
   applyInitialTheme();
   applyInitialAccentColorState();
+
+  initHitokoto(refs.displayWrapper, initDisplayWidget);
 
   if (localStorage.getItem('displayEnabled') !== 'false' && refs.displayWrapper) {
     refs.displayWrapper.style.display = 'flex';
@@ -258,20 +207,18 @@ async function bootInteractive(): Promise<void> {
     console.error('Error checking for notices:', e);
   }
 
-  const [
-    {
-      bindWeatherFeature,
-      bindAccentColorFeature,
-      bindDisplayFeature,
-      bindMainUiScaleFeature,
-      bindWallpaperFeature,
-      initGlobalUiSystem,
-      bindShortcutRadiusFeature,
-      bindLauncherFeature,
-      bindReduceEffectsFeature,
-      bindSurfaceTintFeature,
-    },
-  ] = await Promise.all([import('@/core/ui/settings')]);
+  const {
+    bindWeatherFeature,
+    bindAccentColorFeature,
+    bindDisplayFeature,
+    bindMainUiScaleFeature,
+    bindWallpaperFeature,
+    initGlobalUiSystem,
+    bindShortcutRadiusFeature,
+    bindLauncherFeature,
+    bindReduceEffectsFeature,
+    bindSurfaceTintFeature,
+  } = await import('@/core/ui/settings');
 
   if (refs.shortcutsGrid) {
     const initShortcutsDragLazy = () => {
@@ -363,15 +310,6 @@ async function bootInteractive(): Promise<void> {
     applyMagneticSnap('wallpaper-overlay-slider', 10, 5);
   });
 
-  const updateWeatherVisibility = (visible: boolean, animate = true) => {
-    if (refs.weatherWidget) refs.weatherWidget.style.display = visible ? 'flex' : 'none';
-    import('@/core/ui/ui-components').then(({ setCollapsible }) => {
-      if (refs.cityInputGroup) setCollapsible(refs.cityInputGroup, visible, animate);
-      const wms = document.getElementById('weatherMoreSetting');
-      if (wms) setCollapsible(wms, visible, animate);
-    });
-  };
-
   const updateLauncherVisibility = (visible: boolean, animate = true) => {
     import('@/core/ui/ui-components').then(({ setCollapsible }) => {
       const lms = document.getElementById('launcherMoreSetting');
@@ -381,29 +319,7 @@ async function bootInteractive(): Promise<void> {
     if (refs.appLauncherWrapper) refs.appLauncherWrapper.style.display = visible ? 'flex' : 'none';
   };
 
-  bindWeatherFeature({
-    applyInitialWeatherState: () => {
-      if (state.weatherEnabled) initWeatherLogic();
-      updateWeatherVisibility(state.weatherEnabled, false);
-    },
-    getWeatherEnabled: () => state.weatherEnabled,
-    setWeatherEnabled: state.setWeatherEnabled,
-    updateWeatherVisibility,
-    initWeather: initWeatherLogic,
-    setWeatherUnit: state.setWeatherUnit,
-    fetchCityOptions: async (query: string) => {
-      const { fetchCityOptions } = await import('@/core/lazy/providers/weather-api');
-      return fetchCityOptions(query);
-    },
-    selectCity: (cityData: any) => {
-      state.setCurrentCityData(cityData);
-      localStorage.setItem(state.CITY_KEY, JSON.stringify(cityData));
-      fetchWeatherLogic(true);
-    },
-    getWeatherUnit: () => state.weatherUnit,
-    getWeatherAlertsEnabled: () => state.weatherAlertsEnabled,
-    setWeatherAlertsEnabled: state.setWeatherAlertsEnabled,
-  });
+  bindWeatherFeature(initWeather());
 
   bindLauncherFeature({
     applyInitialLauncherState: () => updateLauncherVisibility(state.launcherEnabled, false),
@@ -611,7 +527,7 @@ async function bootInteractive(): Promise<void> {
   });
 
   initTabCustomization();
-  initLocalization();
+  initLocalization(refreshWeather);
 
   bindDisplayFeature({
     getDisplayScale: () => state.displayScale,
@@ -762,18 +678,6 @@ if (document.readyState === 'loading') {
 document.addEventListener('i18nReady', () => {
   applyBrandInterval();
   triggerShortcutsRender();
-  import('@/core/lazy/providers/weather-api').then((m) => m.renderWeatherAlertWidget());
-});
-
-document.addEventListener('visibilitychange', () => {
-  if (
-    !document.hidden &&
-    refs.displayWrapper?.dataset.currentMode === 'hitokoto' &&
-    localStorage.getItem('displayType') === 'hitokoto' &&
-    localStorage.getItem('displayEnabled') !== 'false'
-  ) {
-    refreshHitokotoIfStale(refs.displayWrapper);
-  }
 });
 
 document.body.addEventListener('dragover', (e) => {

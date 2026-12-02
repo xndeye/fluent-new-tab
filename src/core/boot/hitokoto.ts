@@ -6,28 +6,41 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { createRefreshTimer } from '@/core/boot/refresh-timer';
 import { getLocalizedWarningText } from '@/core/shared/dom-utils';
+import { getHitokotoRequestUrl, HITOKOTO_CACHE_DURATION } from '@/core/shared/hitokoto';
+import type { HitokotoMessage, HitokotoQuote, HitokotoResponse } from '@/core/shared/hitokoto';
 
-const QUOTE_MAX_AGE = 10 * 60 * 1000;
-let quoteRequest: AbortController | null = null;
+const quoteTimer = createRefreshTimer(HITOKOTO_CACHE_DURATION);
+let quoteRequest = 0;
 
-export function getHitokotoCategories(): string[] {
-  const categories = localStorage.getItem('hitokotoCategory');
-  return categories ? categories.split(',') : [];
+function isHitokotoActive(): boolean {
+  return localStorage.getItem('displayEnabled') !== 'false' && localStorage.getItem('displayType') === 'hitokoto';
 }
 
-export function parseHitokotoUrl(value: string): URL | null {
-  try {
-    const url = new URL(value);
-    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password ? url : null;
-  } catch {
-    return null;
-  }
+export function initHitokoto(wrapper: HTMLElement | null, refreshDisplay: (wrapper: HTMLElement) => void): void {
+  if (!wrapper) return;
+
+  document.addEventListener('visibilitychange', () => {
+    if (isHitokotoActive()) void renderHitokoto(wrapper);
+  });
+  window.addEventListener('storage', ({ storageArea, key }) => {
+    if (storageArea !== localStorage || !(isHitokotoActive() || wrapper.dataset.currentMode === 'hitokoto')) return;
+    switch (key) {
+      case null:
+      case 'displayEnabled':
+      case 'displayType':
+      case 'hitokotoApi':
+      case 'hitokotoCategory':
+      case 'hitokotoUrl':
+        refreshDisplay(wrapper);
+    }
+  });
 }
 
 export function stopHitokoto(wrapper: HTMLElement): void {
-  quoteRequest?.abort();
-  quoteRequest = null;
+  ++quoteRequest;
+  quoteTimer.stop();
   delete wrapper.dataset.hitokotoUrl;
 }
 
@@ -41,80 +54,56 @@ function renderStatus(wrapper: HTMLElement, key: string, message: string): void 
   wrapper.replaceChildren(heading);
 }
 
-export function refreshHitokotoIfStale(wrapper: HTMLElement): void {
-  const updatedAt = wrapper.querySelector<HTMLHeadingElement>('.greeting-text')?.dataset.updatedAt;
-  if (quoteRequest || !updatedAt || Date.now() - Number(updatedAt) <= QUOTE_MAX_AGE) return;
-
-  delete wrapper.dataset.hitokotoUrl;
-  void renderHitokoto(wrapper);
-}
-
 export async function renderHitokoto(wrapper: HTMLElement): Promise<void> {
-  const api = localStorage.getItem('hitokotoApi');
-  const officialUrl = api === 'international' ? 'https://international.v1.hitokoto.cn/' : 'https://v1.hitokoto.cn/';
-  const url = api === 'custom' ? parseHitokotoUrl(localStorage.getItem('hitokotoUrl') || '') : new URL(officialUrl);
-  if (url) {
-    url.searchParams.set('encode', 'json');
-    url.searchParams.delete('c');
-    for (const category of getHitokotoCategories()) {
-      url.searchParams.append('c', category);
-    }
-  }
+  const request = ++quoteRequest;
+  quoteTimer.stop();
+  if (document.hidden) return;
 
-  const requestUrl = url?.href || '';
-  if (wrapper.dataset.hitokotoUrl === requestUrl) return;
-  stopHitokoto(wrapper);
-  wrapper.dataset.hitokotoUrl = requestUrl;
-
-  const hasQuote = wrapper.querySelector('.greeting-text[data-updated-at]') !== null;
+  const url = getHitokotoRequestUrl();
   if (!url) {
-    if (!hasQuote) renderStatus(wrapper, 'hitokotoConfigure', 'Enter a self-hosted API URL in More options.');
+    delete wrapper.dataset.hitokotoUrl;
+    renderStatus(wrapper, 'hitokotoConfigure', 'Enter a self-hosted API URL in More options.');
     return;
   }
 
-  const request = new AbortController();
-  quoteRequest = request;
-  const { signal } = request;
-  if (!hasQuote) renderStatus(wrapper, 'hitokotoLoading', 'Loading quote…');
+  if (wrapper.dataset.hitokotoUrl !== url) {
+    wrapper.dataset.hitokotoUrl = url;
+    renderStatus(wrapper, 'hitokotoLoading', 'Loading quote…');
+  }
 
+  let updatedAt = Date.now();
   try {
-    const response = await fetch(url, { signal, cache: 'no-store' });
-    if (!response.ok) throw new Error(`Hitokoto API returned HTTP ${response.status}`);
-    const data: unknown = await response.json();
-    if (signal.aborted) return;
-    if (
-      !data ||
-      typeof data !== 'object' ||
-      !('hitokoto' in data) ||
-      typeof data.hitokoto !== 'string' ||
-      !data.hitokoto.trim()
-    ) {
-      throw new TypeError('Hitokoto API response is missing quote text');
-    }
+    const response = await chrome.runtime.sendMessage<HitokotoMessage, HitokotoResponse>({ action: 'getHitokoto', url });
+    if (request !== quoteRequest) return;
 
-    const heading = document.createElement('h1');
-    heading.className = 'greeting-text';
-    heading.textContent = data.hitokoto;
-    heading.dataset.updatedAt = String(Date.now());
-
-    const author = 'from_who' in data && typeof data.from_who === 'string' ? data.from_who.trim() : '';
-    const source = 'from' in data && typeof data.from === 'string' ? data.from.trim() : '';
-    const attribution = [author, source].filter(Boolean).join(' · ');
-    if (attribution) {
-      const sourceLine = document.createElement('p');
-      sourceLine.className = 'hitokoto-source';
-      sourceLine.textContent = attribution;
-      wrapper.replaceChildren(heading, sourceLine);
+    if (response === 'permission-required') {
+      renderStatus(wrapper, 'hitokotoPermissionRequired', 'Enable Hitokoto in Settings to grant access.');
+    } else if (response) {
+      updatedAt = response.updatedAt;
+      showHitokoto(wrapper, response.data);
     } else {
-      wrapper.replaceChildren(heading);
-    }
-  } catch (error) {
-    if (signal.aborted) return;
-    console.error('Could not load Hitokoto quote', { error });
-    if (!hasQuote) {
       renderStatus(wrapper, 'hitokotoError', 'Could not load a quote. Check the endpoint in More options.');
     }
+  } catch (error) {
+    if (request !== quoteRequest) return;
+    console.error('Could not load Hitokoto quote', { error });
+    renderStatus(wrapper, 'hitokotoError', 'Could not load a quote. Check the endpoint in More options.');
   } finally {
-    if (quoteRequest === request) quoteRequest = null;
+    if (request === quoteRequest) quoteTimer.schedule(updatedAt, () => void renderHitokoto(wrapper));
+  }
+}
+
+function showHitokoto(wrapper: HTMLElement, quote: HitokotoQuote): void {
+  const heading = document.createElement('h1');
+  heading.className = 'greeting-text';
+  heading.textContent = quote.text;
+
+  if (quote.attribution) {
+    const sourceLine = document.createElement('p');
+    sourceLine.className = 'hitokoto-source';
+    sourceLine.textContent = quote.attribution;
+    wrapper.replaceChildren(heading, sourceLine);
+  } else {
+    wrapper.replaceChildren(heading);
   }
 }

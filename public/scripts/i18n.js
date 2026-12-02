@@ -3,7 +3,7 @@ const TRANSLATION_VERSION = `${chrome.runtime.getManifest().version}:1`;
 window.translationsCache = {};
 let translationRequest = 0;
 
-const hitokotoMessages = {
+const bundledMessages = {
   displayHitokoto: ['Hitokoto', '一言', '一言'],
   hitokotoCategory: ['Categories', '类别', '類別'],
   hitokotoAnimation: ['Animation', '动画', '動畫'],
@@ -39,11 +39,27 @@ const hitokotoMessages = {
     '請在「更多選項」中填寫自架 API 網址。',
   ],
   hitokotoLoading: ['Loading quote…', '正在加载一言…', '正在載入一言…'],
+  hitokotoPermissionRequired: [
+    'Enable Hitokoto in Settings to grant access.',
+    '请在设置中启用一言并授权访问。',
+    '請在設定中啟用一言並授權存取。',
+  ],
   hitokotoError: [
     'Could not load a quote. Check the endpoint in More options.',
     '一言加载失败，请在「更多选项」中检查路线。',
     '一言載入失敗，請在「更多選項」中檢查路線。',
   ],
+  weatherRoute: ['Endpoint', '路线', '路線'],
+  weatherMsnChina: ['MSN China', 'MSN 中国', 'MSN 中國'],
+  weatherInferLocation: ['Infer location', '推断位置', '推斷位置'],
+  weatherCitySearchFailed: ['Could not search for cities', '无法搜索城市', '無法搜尋城市'],
+  weatherLocationUnavailable: ['Choose a city in Settings', '请在设置中选择城市', '請在設定中選擇城市'],
+  weatherPermissionRequired: [
+    'Grant MSN Weather access in Settings',
+    '请在设置中授权 MSN 天气访问',
+    '請在設定中授權 MSN 天氣存取',
+  ],
+  weatherLoadFailed: ['Could not load weather', '无法加载天气', '無法載入天氣'],
 };
 
 async function fetchLocale(locale) {
@@ -95,11 +111,11 @@ async function loadTranslations() {
   }
 
   if (request !== translationRequest) return;
-  const hitokotoLanguage = lang === 'zh_CN' ? 1 : lang === 'zh_TW' ? 2 : 0;
-  const hitokotoTranslations = Object.fromEntries(
-    Object.entries(hitokotoMessages).map(([key, labels]) => [key, { message: labels[hitokotoLanguage] }]),
+  const fallbackLanguage = lang === 'zh_CN' ? 1 : lang === 'zh_TW' ? 2 : 0;
+  const fallbackTranslations = Object.fromEntries(
+    Object.entries(bundledMessages).map(([key, labels]) => [key, { message: labels[fallbackLanguage] }]),
   );
-  messages = { ...hitokotoTranslations, ...messages };
+  messages = { ...fallbackTranslations, ...messages };
   window.translationsCache = messages;
   applyToDOM(messages);
   document.body.classList.add('loaded');

@@ -8,7 +8,7 @@
 
 import * as refs from '@/core/shared/dom-refs';
 
-export function initLocalization(): void {
+export function initLocalization(onLanguageChange: () => void): void {
   if (refs.languageSelect) {
     const savedLang = localStorage.getItem('userLanguage');
     if (savedLang) refs.languageSelect.value = savedLang;
@@ -20,7 +20,9 @@ export function initLocalization(): void {
       const target = e.target as HTMLSelectElement | null;
       if (!target) return;
       const nextLang = target.value;
+      const previousLang = localStorage.getItem('userLanguage') || 'en_US';
       localStorage.setItem('userLanguage', nextLang);
+      if (nextLang !== previousLang) onLanguageChange();
       localStorage.removeItem(`i18n_cache_${nextLang}`);
 
       const win = window as any;

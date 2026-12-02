@@ -13,6 +13,7 @@ Here is a high-level view of how our code is organized:
 ```text
 └── src/
     ├── README.md
+    ├── background.ts
     ├── style.scss
     ├── icons/
     │   └── symbols.html
@@ -54,7 +55,9 @@ Here is a high-level view of how our code is organized:
         ├── shared/
         │   ├── dom-refs.ts
         │   ├── dom-utils.ts
+        │   ├── hitokoto.ts
         │   ├── icons.ts
+        │   ├── msn-weather.ts
         │   ├── permissions.ts
         │   ├── state.ts
         │   └── types.ts
@@ -66,11 +69,12 @@ Here is a high-level view of how our code is organized:
         │   ├── wallpaper-engine.ts
         │   ├── wallpaper-storage.ts
         │   └── providers/
-        │       ├── wallpaper-apis.ts
-        │       └── weather-api.ts
+        │       └── wallpaper-apis.ts
         └── boot/
             ├── display.ts
+            ├── hitokoto.ts
             ├── main.ts
+            ├── refresh-timer.ts
             ├── search-engines.ts
             ├── search.ts
             ├── shortcuts-render.ts
@@ -82,6 +86,8 @@ Here is a high-level view of how our code is organized:
 ---
 
 ## What Does Each File/Folder Do?
+
+**`background.ts`** handles extension lifecycle events and background requests and caching for weather and Hitokoto.
 
 ### 1. `icons/` & `html/` (DOM Partials & Templates)
 
@@ -102,6 +108,7 @@ These are the **entry point** scripts. They run immediately when the extension l
 
 - **`main.ts`**: The root bootstrapper that initializes the app.
 - **`*_render.ts`** & **`theme.ts`**: Handles the immediate rendering of UI elements (wallpapers, weather, shortcuts, theme) to ensure the New Tab loads instantly without layout shifts.
+- **`refresh-timer.ts`**: Schedules weather and Hitokoto refreshes in visible new tabs.
 - **`search.ts` / `search-engines.ts`**: Initializes core search functionality and engines right away.
 
 ### 4. `core/shared/`
@@ -110,7 +117,9 @@ These files contain global constants, types, and utilities shared across the ent
 
 - **`state.ts`**: The single source of truth for global state.
 - **`dom-refs.ts` & `dom-utils.ts`**: Cached DOM element queries and safe DOM manipulation utilities to prevent reflows and ensure CSP compliance.
+- **`hitokoto.ts`**: Hitokoto endpoint settings and the cache and message contracts shared by the background script and new tab.
 - **`icons.ts`**: Exports our SVGs and icon-related utilities.
+- **`msn-weather.ts`**: MSN Weather requests, response parsing, alert selection, and icon and forecast URLs shared by the background script and new tab.
 - **`types.ts`**: Global TypeScript interfaces.
 - **`permissions.ts`**: Centralized logic for browser API permissions.
 
@@ -131,7 +140,7 @@ Modules placed here are **NOT** loaded when the extension starts. They are dynam
 - **`wallpaper-engine.ts` & `wallpaper-storage.ts`**: Heavy logic for processing images and IndexedDB, loaded only when changing or processing wallpapers.
 - **`color-extractor.ts` & `color-picker.ts`**: Loaded only when customizing theme colors.
 - **`search-features.ts`**: Extended search capabilities loaded on demand.
-- **`providers/`**: External API fetching logic for wallpapers (`wallpaper-apis.ts`) and weather (`weather-api.ts`).
+- **`providers/`**: External API fetching logic for wallpapers (`wallpaper-apis.ts`).
 
 ---
 

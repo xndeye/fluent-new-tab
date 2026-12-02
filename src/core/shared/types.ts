@@ -37,34 +37,50 @@ export interface CityData {
   name: string;
   lat: number;
   lon: number;
-  country?: string;
-  country_code?: string;
-  admin1?: string;
 }
 
 interface WeatherCurrent {
   temperature: number;
-  weathercode: number;
-  is_day: number;
+  symbol?: string;
+  icon?: number;
+  description?: string;
 }
 
 export interface WeatherApiResponse {
-  current_weather?: WeatherCurrent;
+  current_weather: WeatherCurrent;
+  alerts: WeatherAlert[];
 }
 
-export interface GeocodingResult {
-  name: string;
-  latitude: number;
-  longitude: number;
-  country?: string;
-  country_code?: string;
-  admin1?: string;
-  admin2?: string;
-  admin3?: string;
+export interface WeatherAlert {
+  title: string;
+  end?: string;
 }
 
-export interface GeocodingResponse {
-  results?: GeocodingResult[];
+export interface WeatherRequestOptions {
+  route: 'msn' | 'msn-cn';
+  locale: string;
+  unit: WeatherUnit;
+}
+
+export interface WeatherSnapshot {
+  city: CityData;
+  options: WeatherRequestOptions;
+  weather: WeatherApiResponse;
+}
+
+export interface CachedData<T> {
+  key: string;
+  updatedAt: number;
+  data: T;
+}
+
+export type WeatherMessage = { action: 'getWeather'; city: CityData | null; options: WeatherRequestOptions };
+export type WeatherResponse = CachedData<WeatherSnapshot> | 'permission-required' | 'location-unavailable' | null;
+
+export interface WeatherFeatureOptions {
+  refreshWeather: () => Promise<void>;
+  updateWeatherAlerts: () => void;
+  selectCity: (city: CityData) => void;
 }
 
 export interface WallpaperCacheEntry {

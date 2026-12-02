@@ -487,12 +487,12 @@
       </label>
     </div>
 
-    <div id="cityInputGroup" class="display-sub-setting" style="position: relative">
+    <div id="cityInputGroup" class="display-sub-setting child-setting" style="position: relative">
       <label for="cityInput" class="setting-label-small" data-i18n="locationLabel">Location</label>
       <div class="input-row">
         <input type="text" id="cityInput" placeholder="e.g., Los Angeles, California" data-i18n="cityPlaceholder"
-          autocomplete="off" />
-        <button id="saveCityBtn">
+          autocomplete="off" disabled />
+        <button id="saveCityBtn" disabled>
           <svg>
             <use href="#icon-checkmark-circle" />
           </svg>
@@ -511,6 +511,33 @@
         </svg>
       </div>
       <div class="setting-content collapsed" id="weather-more-container">
+        <div class="setting-field-group">
+          <label id="weatherRouteLabel" class="setting-label-small" data-i18n="weatherRoute">Endpoint</label>
+          <div class="fluent-select-container">
+            <button type="button" class="fluent-select-trigger" data-target="weatherRouteSelect"
+              aria-labelledby="weatherRouteLabel weatherRouteValue">
+              <span id="weatherRouteValue" class="fluent-select-value">MSN</span>
+              <span class="fluent-select-arrow"></span>
+            </button>
+            <select id="weatherRouteSelect" class="settings-select hidden-native-select" aria-labelledby="weatherRouteLabel">
+              <option value="msn">MSN</option>
+              <option value="msn-cn" data-i18n="weatherMsnChina">MSN China</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="switch-row child-setting">
+          <label for="toggleWeatherInferLocation" data-i18n="weatherInferLocation">Infer location</label>
+          <label class="fluent-checkbox">
+            <input type="checkbox" id="toggleWeatherInferLocation" checked />
+            <span class="checkbox-box" aria-hidden="true">
+              <svg>
+                <use href="#icon-checkmark" />
+              </svg>
+            </span>
+          </label>
+        </div>
+
         <div class="switch-row child-setting" id="weatherUnitGroup">
           <label for="toggleFahrenheit" data-i18n="useFahrenheitLabel">Use Fahrenheit</label>
           <label class="fluent-checkbox">

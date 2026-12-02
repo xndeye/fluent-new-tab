@@ -10,146 +10,118 @@ import * as refs from '@/core/shared/dom-refs';
 import { getById, getInputTarget, getSelectTarget, getLocalizedWarningText } from '@/core/shared/dom-utils';
 import { applyAccentColor } from '@/core/boot/theme';
 import { getDisplayScaleBounds, getDisplayScaleForType, applyDisplayScale, getTimeFormat } from '@/core/boot/display';
-import { getHitokotoCategories, parseHitokotoUrl } from '@/core/boot/hitokoto';
+import {
+  getHitokotoCategories,
+  getHitokotoPermissionOrigin,
+  getHitokotoUrl,
+  parseHitokotoUrl,
+} from '@/core/shared/hitokoto';
+import {
+  getMsnWeatherOrigin,
+  getWeatherRequestOptions,
+  getWeatherRoute,
+  isWeatherLocationInferred,
+  searchMsnCities,
+  WEATHER_CITY_KEY,
+  WEATHER_INFER_LOCATION_KEY,
+} from '@/core/shared/msn-weather';
+import { activeShortcutDropdowns } from '@/core/shared/state';
+import type {
+  CityData,
+  WallpaperSource,
+  WallpaperType,
+  WeatherFeatureOptions,
+  WeatherRequestOptions,
+  WeatherUnit,
+} from '@/core/shared/types';
 
-import { currentCityData, activeShortcutDropdowns } from '@/core/shared/state';
-import { WeatherUnit, WallpaperType, WallpaperSource } from '@/core/shared/types';
+function updateWeatherVisibility(visible: boolean, animate: boolean): void {
+  if (refs.weatherWidget) refs.weatherWidget.style.display = visible ? 'flex' : 'none';
+  import('@/core/ui/ui-components').then(({ setCollapsible }) => {
+    if (refs.cityInputGroup) setCollapsible(refs.cityInputGroup, visible, animate);
+    const moreSettings = document.getElementById('weatherMoreSetting');
+    if (moreSettings) setCollapsible(moreSettings, visible, animate);
+  });
+}
 
-export function bindWeatherFeature(options: any): void {
-  options.applyInitialWeatherState();
-  if (refs.cityInput && currentCityData && currentCityData.name) {
-    refs.cityInput.value = currentCityData.name;
+export function bindWeatherFeature(options: WeatherFeatureOptions): void {
+  const weatherRoute = getById<HTMLSelectElement>('weatherRouteSelect');
+  const requestWeatherPermission = (route: WeatherRequestOptions['route'], onGranted: () => void, onDenied: () => void) => {
+    import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) => {
+      requestFeaturePermissionUI(
+        [getMsnWeatherOrigin(route)],
+        route === 'msn-cn' ? 'MSN China' : 'MSN Weather',
+        onGranted,
+        onDenied,
+      );
+    });
+  };
+
+  const enabled = localStorage.getItem('weatherEnabled') === 'true';
+  const route = getWeatherRoute();
+  updateWeatherVisibility(enabled, false);
+  if (enabled) {
+    if (localStorage.getItem('weatherPermissionDeclined') === route) {
+      void options.refreshWeather();
+    } else {
+      requestWeatherPermission(route, options.refreshWeather, () => {
+        localStorage.setItem('weatherPermissionDeclined', route);
+        void options.refreshWeather();
+      });
+    }
+  }
+  if (weatherRoute) {
+    weatherRoute.value = route;
+    weatherRoute.addEventListener('change', () => {
+      const previous = getWeatherRoute();
+      const next = weatherRoute.value === 'msn-cn' ? 'msn-cn' : 'msn';
+      if (next === previous) return;
+      requestWeatherPermission(next, () => {
+        localStorage.setItem('weatherRoute', next);
+        localStorage.removeItem('weatherPermissionDeclined');
+        void options.refreshWeather();
+      }, () => {
+        weatherRoute.value = previous;
+        weatherRoute.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    });
   }
   if (refs.toggleWeather) {
-    refs.toggleWeather.checked = options.getWeatherEnabled();
+    refs.toggleWeather.checked = enabled;
     refs.toggleWeather.addEventListener('change', (event) => {
-      const target = event.target as HTMLInputElement | null;
-      if (!target) return;
-      const wantsEnable = target.checked;
-
-      if (wantsEnable) {
-        options.setWeatherEnabled(true);
-        options.updateWeatherVisibility(true);
-        import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) => {
-          requestFeaturePermissionUI(
-            'weather',
-            'Open-Meteo API',
-            () => {
-              localStorage.setItem('weatherEnabled', 'true');
-              setTimeout(() => {
-                options.initWeather();
-              }, 250);
-            },
-            () => {
-              target.checked = false;
-              options.setWeatherEnabled(false);
-              options.updateWeatherVisibility(false);
-              document.getElementById('weather-alerts-widget')?.remove();
-            },
-          );
-        });
+      const target = event.currentTarget as HTMLInputElement;
+      if (target.checked) {
+        requestWeatherPermission(
+          getWeatherRoute(),
+          () => {
+            localStorage.removeItem('weatherPermissionDeclined');
+            localStorage.setItem('weatherEnabled', 'true');
+            updateWeatherVisibility(true, true);
+            void options.refreshWeather();
+          },
+          () => {
+            target.checked = false;
+          },
+        );
       } else {
-        options.setWeatherEnabled(false);
         localStorage.setItem('weatherEnabled', 'false');
-        options.updateWeatherVisibility(false);
-        document.getElementById('weather-alerts-widget')?.remove();
+        updateWeatherVisibility(false, true);
+        void options.refreshWeather();
       }
     });
   }
 
   if (refs.toggleFahrenheit) {
-    refs.toggleFahrenheit.checked = options.getWeatherUnit() === 'f';
+    refs.toggleFahrenheit.checked = localStorage.getItem('weatherUnit') === 'f';
     refs.toggleFahrenheit.addEventListener('change', (event) => {
       const target = event.target as HTMLInputElement;
       const unit: WeatherUnit = target.checked ? 'f' : 'c';
-      options.setWeatherUnit(unit);
       localStorage.setItem('weatherUnit', unit);
-      options.initWeather();
+      void options.refreshWeather();
     });
   }
 
-  const closeCityDropdown = () => {
-    if (refs.citySuggestionsDropdown) {
-      refs.citySuggestionsDropdown.classList.remove('active');
-      const parentGroup = refs.cityInputGroup?.closest('.setting-group') as HTMLElement;
-      if (parentGroup) parentGroup.style.zIndex = '';
-      if (refs.cityInputGroup) refs.cityInputGroup.style.zIndex = '';
-    }
-  };
-
-  const handleCitySearch = async () => {
-    if (!refs.cityInput || !refs.cityInput.value.trim() || !refs.citySuggestionsList || !refs.citySuggestionsDropdown)
-      return;
-    const query = refs.cityInput.value.trim();
-
-    const optionsList = refs.citySuggestionsList;
-    optionsList.innerHTML = '';
-
-    const loadingLi = document.createElement('li');
-    loadingLi.className = 'fluent-select-option';
-    loadingLi.style.opacity = '0.7';
-    loadingLi.textContent = chrome.i18n?.getMessage('searchingCity') || 'Searching...';
-    optionsList.appendChild(loadingLi);
-
-    refs.citySuggestionsDropdown.classList.add('active');
-    const parentGroup = refs.cityInputGroup?.closest('.setting-group') as HTMLElement;
-    if (parentGroup) parentGroup.style.zIndex = '100';
-    if (refs.cityInputGroup) refs.cityInputGroup.style.zIndex = '100';
-
-    const results = await options.fetchCityOptions(query);
-    optionsList.innerHTML = '';
-
-    if (!results || results.length === 0) {
-      const emptyLi = document.createElement('li');
-      emptyLi.className = 'fluent-select-option';
-      emptyLi.style.opacity = '0.7';
-      emptyLi.textContent = chrome.i18n?.getMessage('noResultsFound') || 'No results found';
-      optionsList.appendChild(emptyLi);
-      return;
-    }
-
-    results.forEach((city: any) => {
-      const li = document.createElement('li');
-      li.className = 'fluent-select-option';
-
-      const formatLocation = [city.name, city.admin1].filter(Boolean).join(', ');
-      li.textContent = formatLocation;
-      li.style.marginBottom = '0.25rem';
-      li.style.padding = '0.4rem 0.675rem';
-
-      li.addEventListener('click', () => {
-        if (refs.cityInput) refs.cityInput.value = formatLocation;
-        options.selectCity(city);
-        closeCityDropdown();
-      });
-      optionsList.appendChild(li);
-    });
-  };
-
-  if (refs.saveCityBtn) {
-    refs.saveCityBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      handleCitySearch();
-    });
-  }
-
-  if (refs.cityInput) {
-    refs.cityInput.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter') {
-        event.preventDefault();
-        handleCitySearch();
-      }
-    });
-  }
-
-  document.addEventListener('click', (e: MouseEvent) => {
-    const target = e.target as HTMLElement;
-    if (refs.citySuggestionsDropdown && refs.citySuggestionsDropdown.classList.contains('active')) {
-      if (!refs.cityInputGroup?.contains(target)) {
-        closeCityDropdown();
-      }
-    }
-  });
+  bindWeatherLocation(options);
 
   if (refs.weatherMoreBtn && refs.weatherMoreContainer) {
     refs.weatherMoreBtn.addEventListener('click', () => {
@@ -168,42 +140,139 @@ export function bindWeatherFeature(options: any): void {
   }
 
   if (refs.toggleWeatherAlerts) {
-    refs.toggleWeatherAlerts.checked = options.getWeatherAlertsEnabled();
+    refs.toggleWeatherAlerts.checked = localStorage.getItem('weatherAlertsEnabled') === 'true';
     refs.toggleWeatherAlerts.addEventListener('change', (event) => {
       const target = event.target as HTMLInputElement;
-      if (target.checked) {
-        import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) => {
-          requestFeaturePermissionUI(
-            'weatherAlerts',
-            'Air Quality API',
-            () => {
-              options.setWeatherAlertsEnabled(true);
-              localStorage.setItem('weatherAlertsEnabled', 'true');
-              chrome.runtime.sendMessage({
-                action: 'updateWeatherAlertsStatus',
-                enabled: true,
-                lat: currentCityData.lat,
-                lon: currentCityData.lon,
-              });
-              options.initWeather();
-            },
-            () => {
-              target.checked = false;
-              options.setWeatherAlertsEnabled(false);
-            },
-          );
-        });
-      } else {
-        options.setWeatherAlertsEnabled(false);
-        localStorage.setItem('weatherAlertsEnabled', 'false');
-        chrome.runtime.sendMessage({
-          action: 'updateWeatherAlertsStatus',
-          enabled: false,
-        });
-        document.getElementById('weather-alerts-widget')?.remove();
-      }
+      localStorage.setItem('weatherAlertsEnabled', String(target.checked));
+      options.updateWeatherAlerts();
     });
   }
+
+  window.addEventListener('storage', ({ storageArea, key }) => {
+    if (storageArea !== localStorage) return;
+    switch (key) {
+      case null:
+      case 'weatherEnabled': {
+        const enabled = localStorage.getItem('weatherEnabled') === 'true';
+        if (refs.toggleWeather) refs.toggleWeather.checked = enabled;
+        updateWeatherVisibility(enabled, false);
+        break;
+      }
+      case 'weatherRoute':
+        if (weatherRoute) {
+          weatherRoute.value = getWeatherRoute();
+          weatherRoute.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        break;
+      case 'weatherUnit':
+        if (refs.toggleFahrenheit) refs.toggleFahrenheit.checked = localStorage.getItem('weatherUnit') === 'f';
+        break;
+      case 'weatherAlertsEnabled':
+        if (refs.toggleWeatherAlerts) {
+          refs.toggleWeatherAlerts.checked = localStorage.getItem('weatherAlertsEnabled') === 'true';
+        }
+        options.updateWeatherAlerts();
+        return;
+      case WEATHER_CITY_KEY:
+      case 'userLanguage':
+        break;
+      default:
+        return;
+    }
+    void options.refreshWeather();
+  });
+}
+
+function bindWeatherLocation({ refreshWeather, selectCity }: WeatherFeatureOptions): void {
+  const { cityInput, cityInputGroup, citySuggestionsDropdown, citySuggestionsList, saveCityBtn } = refs;
+  if (!cityInput || !citySuggestionsDropdown || !citySuggestionsList) return;
+  const parentGroup = cityInputGroup?.closest<HTMLElement>('.setting-group');
+  const toggleInferLocation = getById<HTMLInputElement>('toggleWeatherInferLocation');
+
+  function closeCityDropdown(): void {
+    citySuggestionsDropdown.classList.remove('active');
+    if (parentGroup) parentGroup.style.zIndex = '';
+    if (cityInputGroup) cityInputGroup.style.zIndex = '';
+  }
+
+  function updateLocationInput(): void {
+    const inferred = isWeatherLocationInferred();
+    if (toggleInferLocation) toggleInferLocation.checked = inferred;
+    if (cityInput.disabled && !inferred) cityInput.value = '';
+    cityInput.disabled = inferred;
+    if (saveCityBtn) saveCityBtn.disabled = inferred;
+    if (inferred) closeCityDropdown();
+  }
+
+  updateLocationInput();
+  toggleInferLocation?.addEventListener('change', () => {
+    localStorage.setItem(WEATHER_INFER_LOCATION_KEY, String(toggleInferLocation.checked));
+    updateLocationInput();
+    void refreshWeather();
+  });
+  window.addEventListener('storage', ({ storageArea, key }) => {
+    if (storageArea !== localStorage || key !== WEATHER_INFER_LOCATION_KEY) return;
+    updateLocationInput();
+    void refreshWeather();
+  });
+
+  async function handleCitySearch(): Promise<void> {
+    const query = cityInput.value.trim();
+    if (!query) return;
+
+    const status = document.createElement('li');
+    status.className = 'fluent-select-option';
+    status.style.opacity = '0.7';
+    status.textContent = chrome.i18n?.getMessage('searchingCity') || 'Searching...';
+    citySuggestionsList.replaceChildren(status);
+
+    citySuggestionsDropdown.classList.add('active');
+    if (parentGroup) parentGroup.style.zIndex = '100';
+    if (cityInputGroup) cityInputGroup.style.zIndex = '100';
+
+    let results: CityData[];
+    try {
+      results = await searchMsnCities(query, getWeatherRequestOptions());
+    } catch (error) {
+      console.error('MSN Weather city search failed', { query, error });
+      status.textContent = getLocalizedWarningText('weatherCitySearchFailed', 'Could not search for cities');
+      return;
+    }
+
+    if (results.length === 0) {
+      status.textContent = chrome.i18n?.getMessage('noResultsFound') || 'No results found';
+      return;
+    }
+
+    citySuggestionsList.replaceChildren();
+    results.forEach((city) => {
+      const option = document.createElement('li');
+      option.className = 'fluent-select-option';
+      option.textContent = city.name;
+      option.addEventListener('click', () => {
+        cityInput.value = city.name;
+        selectCity(city);
+        closeCityDropdown();
+      });
+      citySuggestionsList.appendChild(option);
+    });
+  }
+
+  saveCityBtn?.addEventListener('click', (event) => {
+    event.preventDefault();
+    void handleCitySearch();
+  });
+  cityInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      void handleCitySearch();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (citySuggestionsDropdown.classList.contains('active') && !cityInputGroup?.contains(event.target as Node)) {
+      closeCityDropdown();
+    }
+  });
 }
 
 export function bindAccentColorFeature(options: any): void {
@@ -329,6 +398,17 @@ export function bindSurfaceTintFeature(): void {
   });
 }
 
+function requestHitokotoPermission(endpoint: URL | null, onGranted: () => void, onDenied: () => void): void {
+  const origin = endpoint && getHitokotoPermissionOrigin(endpoint);
+  if (!origin) {
+    onGranted();
+    return;
+  }
+  void import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) =>
+    requestFeaturePermissionUI([origin], endpoint.origin, onGranted, onDenied),
+  );
+}
+
 function bindHitokotoSettings(refreshDisplay: () => void): void {
   const categoryGroup = document.getElementById('hitokotoCategories');
   const api = getById<HTMLSelectElement>('hitokotoApiSelect');
@@ -337,10 +417,13 @@ function bindHitokotoSettings(refreshDisplay: () => void): void {
   if (!categoryGroup || !api || !urlGroup || !url) return;
 
   const categories = Array.from(categoryGroup.querySelectorAll<HTMLInputElement>('input[type="checkbox"]'));
-  const savedCategories = getHitokotoCategories();
-  categories.forEach((input) => {
-    input.checked = savedCategories.includes(input.value);
-  });
+  function syncCategories(): void {
+    const saved = getHitokotoCategories();
+    categories.forEach((input) => {
+      input.checked = saved.includes(input.value);
+    });
+  }
+  syncCategories();
   api.value = localStorage.getItem('hitokotoApi') || 'china';
   url.value = localStorage.getItem('hitokotoUrl') || '';
   const updateUrlVisibility = () => {
@@ -354,27 +437,69 @@ function bindHitokotoSettings(refreshDisplay: () => void): void {
     refreshDisplay();
   });
   api.addEventListener('change', () => {
-    localStorage.setItem('hitokotoApi', api.value);
-    updateUrlVisibility();
-    refreshDisplay();
+    const previous = localStorage.getItem('hitokotoApi') || 'china';
+    const next = api.value;
+    if (next === previous) return;
+    requestHitokotoPermission(
+      getHitokotoUrl(next, localStorage.getItem('hitokotoUrl')),
+      () => {
+        localStorage.setItem('hitokotoApi', next);
+        updateUrlVisibility();
+        refreshDisplay();
+      },
+      () => {
+        api.value = previous;
+        api.dispatchEvent(new Event('change', { bubbles: true }));
+      },
+    );
   });
   url.addEventListener('input', () => url.setCustomValidity(''));
   url.addEventListener('change', () => {
     const value = url.value.trim();
-    if (value && !parseHitokotoUrl(value)) {
+    if (value === (localStorage.getItem('hitokotoUrl') || '')) return;
+    const endpoint = value ? parseHitokotoUrl(value) : null;
+    if (value && !endpoint) {
       url.setCustomValidity(
         getLocalizedWarningText('hitokotoInvalidUrl', 'Enter a valid HTTP or HTTPS URL without credentials.'),
       );
       url.reportValidity();
       return;
     }
-    localStorage.setItem('hitokotoUrl', value);
-    refreshDisplay();
+    requestHitokotoPermission(
+      endpoint,
+      () => {
+        localStorage.setItem('hitokotoUrl', value);
+        refreshDisplay();
+      },
+      () => {
+        url.value = localStorage.getItem('hitokotoUrl') || '';
+      },
+    );
+  });
+  window.addEventListener('storage', ({ storageArea, key }) => {
+    if (storageArea !== localStorage) return;
+    switch (key) {
+      case 'hitokotoCategory':
+        syncCategories();
+        break;
+      case 'hitokotoApi':
+        api.value = localStorage.getItem('hitokotoApi') || 'china';
+        updateUrlVisibility();
+        api.dispatchEvent(new Event('change', { bubbles: true }));
+        break;
+      case 'hitokotoUrl':
+        url.value = localStorage.getItem('hitokotoUrl') || '';
+        break;
+    }
   });
 }
 
 export function bindDisplayFeature(options: any): void {
   const subHitokoto = document.getElementById('subHitokoto');
+  const requestCurrentHitokotoPermission = (onGranted: () => void, onDenied: () => void) => {
+    const endpoint = getHitokotoUrl(localStorage.getItem('hitokotoApi'), localStorage.getItem('hitokotoUrl'));
+    requestHitokotoPermission(endpoint, onGranted, onDenied);
+  };
   bindHitokotoSettings(() => options.initDisplayWidget(refs.displayWrapper));
   const toggleDisplay = document.getElementById('toggleDisplay') as HTMLInputElement | null;
   if (toggleDisplay) {
@@ -385,13 +510,21 @@ export function bindDisplayFeature(options: any): void {
     });
 
     toggleDisplay.addEventListener('change', (event) => {
-      const target = event.target as HTMLInputElement | null;
-      if (!target) return;
-      options.setDisplayVisible(target.checked);
-      import('@/core/ui/ui-components').then(({ setCollapsible }) => {
-        const mainOptions = document.getElementById('displayMainOptions');
-        setCollapsible(mainOptions, target.checked, true);
-      });
+      const target = event.currentTarget as HTMLInputElement;
+      const enabled = target.checked;
+      const apply = () => {
+        options.setDisplayVisible(enabled);
+        void import('@/core/ui/ui-components').then(({ setCollapsible }) => {
+          setCollapsible(document.getElementById('displayMainOptions'), enabled, true);
+        });
+      };
+      if (enabled && localStorage.getItem('displayType') === 'hitokoto') {
+        requestCurrentHitokotoPermission(apply, () => {
+          target.checked = false;
+        });
+      } else {
+        apply();
+      }
     });
   }
 
@@ -558,11 +691,7 @@ export function bindDisplayFeature(options: any): void {
 
     updateAdvancedUI(savedPreset);
 
-    refs.displayTypeSelect.addEventListener('change', (e: Event) => {
-      const target = getSelectTarget(e);
-      if (!target) return;
-
-      const preset = target.value;
+    const applyPreset = (preset: string) => {
       localStorage.setItem('displayType', preset);
 
       if (refs.dateFormatSelect) refs.dateFormatSelect.value = localStorage.getItem('dateFormat') || 'weekday';
@@ -592,6 +721,21 @@ export function bindDisplayFeature(options: any): void {
       if (refs.displayWrapper) {
         refs.displayWrapper.dataset.lastCache = '';
         options.initDisplayWidget(refs.displayWrapper);
+      }
+    };
+
+    refs.displayTypeSelect.addEventListener('change', (event) => {
+      const target = event.currentTarget as HTMLSelectElement;
+      const previous = localStorage.getItem('displayType') || 'greeting';
+      const preset = target.value;
+      if (preset === previous) return;
+      if (preset === 'hitokoto') {
+        requestCurrentHitokotoPermission(() => applyPreset(preset), () => {
+          target.value = previous;
+          target.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+      } else {
+        applyPreset(preset);
       }
     });
   }
