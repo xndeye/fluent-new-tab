@@ -6,7 +6,6 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { checkPermission } from '@/core/shared/permissions';
 import type {
   CityData,
   WeatherAlert,
@@ -242,9 +241,6 @@ export async function getMsnWeather(
 }
 
 export async function searchMsnCities(query: string, options: WeatherRequestOptions): Promise<CityData[]> {
-  const origin = getMsnWeatherOrigin(options.route);
-  if (!(await checkPermission([origin]))) throw new Error(`MSN Weather city search requires permission for ${origin}`);
-
   const data = await request('/service/weather/locations/search', options, {
     query,
     locale: options.locale,

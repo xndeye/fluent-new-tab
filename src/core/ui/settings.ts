@@ -26,6 +26,7 @@ import {
   WEATHER_INFER_LOCATION_KEY,
 } from '@/core/shared/msn-weather';
 import { activeShortcutDropdowns } from '@/core/shared/state';
+import { HOST_PERMISSIONS, requestApiPermission, requestFeaturePermission, requestPermission } from '@/core/shared/permissions';
 import type {
   CityData,
   WallpaperSource,
@@ -47,29 +48,13 @@ function updateWeatherVisibility(visible: boolean, animate: boolean): void {
 export function bindWeatherFeature(options: WeatherFeatureOptions): void {
   const weatherRoute = getById<HTMLSelectElement>('weatherRouteSelect');
   const requestWeatherPermission = (route: WeatherRequestOptions['route'], onGranted: () => void, onDenied: () => void) => {
-    import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) => {
-      requestFeaturePermissionUI(
-        [getMsnWeatherOrigin(route)],
-        route === 'msn-cn' ? 'MSN China' : 'MSN Weather',
-        onGranted,
-        onDenied,
-      );
-    });
+    void requestFeaturePermission([getMsnWeatherOrigin(route)], onGranted, onDenied);
   };
 
   const enabled = localStorage.getItem('weatherEnabled') === 'true';
   const route = getWeatherRoute();
   updateWeatherVisibility(enabled, false);
-  if (enabled) {
-    if (localStorage.getItem('weatherPermissionDeclined') === route) {
-      void options.refreshWeather();
-    } else {
-      requestWeatherPermission(route, options.refreshWeather, () => {
-        localStorage.setItem('weatherPermissionDeclined', route);
-        void options.refreshWeather();
-      });
-    }
-  }
+  if (enabled) void options.refreshWeather();
   if (weatherRoute) {
     weatherRoute.value = route;
     weatherRoute.addEventListener('change', () => {
@@ -78,7 +63,6 @@ export function bindWeatherFeature(options: WeatherFeatureOptions): void {
       if (next === previous) return;
       requestWeatherPermission(next, () => {
         localStorage.setItem('weatherRoute', next);
-        localStorage.removeItem('weatherPermissionDeclined');
         void options.refreshWeather();
       }, () => {
         weatherRoute.value = previous;
@@ -94,7 +78,6 @@ export function bindWeatherFeature(options: WeatherFeatureOptions): void {
         requestWeatherPermission(
           getWeatherRoute(),
           () => {
-            localStorage.removeItem('weatherPermissionDeclined');
             localStorage.setItem('weatherEnabled', 'true');
             updateWeatherVisibility(true, true);
             void options.refreshWeather();
@@ -232,6 +215,10 @@ function bindWeatherLocation({ refreshWeather, selectCity }: WeatherFeatureOptio
 
     let results: CityData[];
     try {
+      if (!(await requestPermission([getMsnWeatherOrigin(getWeatherRoute())]))) {
+        closeCityDropdown();
+        return;
+      }
       results = await searchMsnCities(query, getWeatherRequestOptions());
     } catch (error) {
       console.error('MSN Weather city search failed', { query, error });
@@ -404,9 +391,7 @@ function requestHitokotoPermission(endpoint: URL | null, onGranted: () => void, 
     onGranted();
     return;
   }
-  void import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) =>
-    requestFeaturePermissionUI([origin], endpoint.origin, onGranted, onDenied),
-  );
+  void requestFeaturePermission([origin], onGranted, onDenied);
 }
 
 function bindHitokotoSettings(refreshDisplay: () => void): void {
@@ -991,7 +976,6 @@ export function bindShortcutRadiusFeature(options: any): void {
     }
 
     refs.importBookmarksBtn.addEventListener('click', async () => {
-      const { requestApiPermission } = await import('@/core/shared/permissions');
       const granted = await requestApiPermission(['bookmarks']);
       if (!granted) return;
 
@@ -1299,6 +1283,11 @@ export function bindWallpaperFeature(options: any, getWallpaperEngine: () => Pro
       const target = event.target as HTMLInputElement | null;
       if (!target) return;
       const isEnabled = target.checked;
+      const type = localStorage.getItem('wallpaperType') || 'upload';
+      if (isEnabled && type !== 'upload' && !(await requestPermission(HOST_PERMISSIONS[type]))) {
+        target.checked = false;
+        return;
+      }
       options.setWallpaperEnabled(isEnabled);
       localStorage.setItem('wallpaperEnabled', String(isEnabled));
       options.updateWallpaperUIState(isEnabled, true);
@@ -1313,7 +1302,7 @@ export function bindWallpaperFeature(options: any, getWallpaperEngine: () => Pro
       await engine.render({
         enabled: isEnabled,
         source: localStorage.getItem('wallpaperSource') || 'local',
-        type: localStorage.getItem('wallpaperType') || 'upload',
+        type,
         overlay: parseFloat(localStorage.getItem('wallpaperOverlay') || '0.2'),
       });
     });
@@ -1357,38 +1346,27 @@ export function bindWallpaperFeature(options: any, getWallpaperEngine: () => Pro
       const overlay = parseFloat(localStorage.getItem('wallpaperOverlay') || '0.2');
 
       if (source === 'api') {
-        const apiName =
-          type === 'bing'
-            ? 'Bing Wallpaper'
-            : type === 'unsplash'
-              ? 'Unsplash API'
-              : type === 'pexels'
-                ? 'Pexels API'
-                : 'Wikimedia';
-        import('@/core/ui/ui-components').then(({ requestFeaturePermissionUI }) => {
-          requestFeaturePermissionUI(
-            type as any,
-            apiName,
-            async () => {
-              const engine = await getWallpaperEngine();
-              await engine.render({
-                enabled: options.getWallpaperEnabled(),
-                source,
-                type,
-                overlay,
-              });
-            },
-            () => {
-              target.value = 'upload';
-              options.setWallpaperSource('local');
-              options.setWallpaperType('upload');
-              options.saveWallpaperConfig();
-              localStorage.setItem('wallpaperSource', 'local');
-              localStorage.setItem('wallpaperType', 'upload');
-              if (uploadContainer) uploadContainer.style.display = 'flex';
-            },
-          );
-        });
+        void requestFeaturePermission(
+          HOST_PERMISSIONS[type],
+          async () => {
+            const engine = await getWallpaperEngine();
+            await engine.render({
+              enabled: options.getWallpaperEnabled(),
+              source,
+              type,
+              overlay,
+            });
+          },
+          () => {
+            target.value = 'upload';
+            options.setWallpaperSource('local');
+            options.setWallpaperType('upload');
+            options.saveWallpaperConfig();
+            localStorage.setItem('wallpaperSource', 'local');
+            localStorage.setItem('wallpaperType', 'upload');
+            if (uploadContainer) uploadContainer.style.display = 'flex';
+          },
+        );
       } else {
         const engine = await getWallpaperEngine();
         await engine.render({

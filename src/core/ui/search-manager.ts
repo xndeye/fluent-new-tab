@@ -7,7 +7,7 @@
  */
 
 import * as refs from '@/core/shared/dom-refs';
-import { requestFeaturePermissionUI } from '@/core/ui/ui-components';
+import { HOST_PERMISSIONS, requestFeaturePermission } from '@/core/shared/permissions';
 import { performSearch, resolveDirectUrl } from '@/core/boot/search';
 import {
   acceptAutocompleteGhost,
@@ -214,9 +214,8 @@ export function bindSearchFeature(options: any): void {
       const target = event.target as HTMLInputElement | null;
       if (!target) return;
       if (target.checked) {
-        requestFeaturePermissionUI(
-          'suggestions',
-          'DuckDuckGo Search Suggestions',
+        void requestFeaturePermission(
+          HOST_PERMISSIONS.suggestions,
           () => {
             options.setSuggestionsActive(true);
             localStorage.setItem('suggestionsEnabled', 'true');

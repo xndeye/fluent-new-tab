@@ -6,10 +6,9 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { getHitokotoPermissionOrigin, HITOKOTO_CACHE_DURATION, parseHitokotoUrl } from '@/core/shared/hitokoto';
+import { HITOKOTO_CACHE_DURATION, parseHitokotoUrl } from '@/core/shared/hitokoto';
 import {
   getMsnWeather,
-  getMsnWeatherOrigin,
   getWeatherRequestKey,
   WEATHER_REFRESH_INTERVAL,
 } from '@/core/shared/msn-weather';
@@ -47,11 +46,11 @@ const DEFAULT_INSTALL_PREFERENCES = {
   askAiEnabled: 'false',
 };
 
-const loadWeather = createCachedLoader<WeatherSnapshot, 'permission-required' | 'location-unavailable'>(
+const loadWeather = createCachedLoader<WeatherSnapshot, 'location-unavailable'>(
   'weatherSnapshot',
   WEATHER_REFRESH_INTERVAL,
 );
-const loadHitokoto = createCachedLoader<HitokotoQuote, 'permission-required'>('hitokotoQuote', HITOKOTO_CACHE_DURATION);
+const loadHitokoto = createCachedLoader<HitokotoQuote, never>('hitokotoQuote', HITOKOTO_CACHE_DURATION);
 
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.runtime.setUninstallURL('https://snw-mint.github.io/fluent-new-tab/uninstall.html');
@@ -86,12 +85,7 @@ chrome.runtime.onMessage.addListener((message: WeatherMessage | HitokotoMessage,
   switch (message.action) {
     case 'getWeather': {
       const { city, options } = message;
-      result = loadWeather(getWeatherRequestKey(city, options), async () => {
-        if (!(await chrome.permissions.contains({ origins: [getMsnWeatherOrigin(options.route)] }))) {
-          return 'permission-required';
-        }
-        return getMsnWeather(city, options);
-      });
+      result = loadWeather(getWeatherRequestKey(city, options), () => getMsnWeather(city, options));
       break;
     }
     case 'getHitokoto':
@@ -143,12 +137,9 @@ function createCachedLoader<T extends object, Failure extends string>(storageKey
   };
 }
 
-async function fetchQuote(requestUrl: string): Promise<HitokotoQuote | 'permission-required'> {
+async function fetchQuote(requestUrl: string): Promise<HitokotoQuote> {
   const url = parseHitokotoUrl(requestUrl);
   if (!url) throw new TypeError('Invalid Hitokoto API URL');
-
-  const origin = getHitokotoPermissionOrigin(url);
-  if (origin && !(await chrome.permissions.contains({ origins: [origin] }))) return 'permission-required';
 
   const response = await fetch(url, { cache: 'no-store' });
   if (!response.ok) throw new Error(`Hitokoto API returned HTTP ${response.status}`);

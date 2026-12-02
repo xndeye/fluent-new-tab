@@ -106,8 +106,6 @@ export async function refreshWeather(): Promise<void> {
     showWeather(null, city);
     if (response === 'location-unavailable') {
       renderWeatherStatus('weatherLocationUnavailable', 'Choose a city in Settings');
-    } else if (response === 'permission-required') {
-      renderWeatherStatus('weatherPermissionRequired', 'Grant MSN Weather access in Settings');
     } else {
       renderWeatherStatus('weatherLoadFailed', 'Could not load weather');
     }

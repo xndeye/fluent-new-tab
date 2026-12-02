@@ -75,7 +75,7 @@ export interface CachedData<T> {
 }
 
 export type WeatherMessage = { action: 'getWeather'; city: CityData | null; options: WeatherRequestOptions };
-export type WeatherResponse = CachedData<WeatherSnapshot> | 'permission-required' | 'location-unavailable' | null;
+export type WeatherResponse = CachedData<WeatherSnapshot> | 'location-unavailable' | null;
 
 export interface WeatherFeatureOptions {
   refreshWeather: () => Promise<void>;

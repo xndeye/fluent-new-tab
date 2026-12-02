@@ -16,7 +16,7 @@ export interface HitokotoQuote {
 }
 
 export type HitokotoMessage = { action: 'getHitokoto'; url: string };
-export type HitokotoResponse = CachedData<HitokotoQuote> | 'permission-required' | null;
+export type HitokotoResponse = CachedData<HitokotoQuote> | null;
 
 export function getHitokotoCategories(): string[] {
   const categories = localStorage.getItem('hitokotoCategory');
