@@ -8,7 +8,7 @@
 
 import { getById } from '@/core/shared/dom-utils';
 import { FeedData, FeedItem } from '@/core/shared/types';
-import { fetchAndValidateFeed, getFeedUrls, openFeedModal } from '@/core/lazy/feed-manager';
+import { fetchAndValidateFeed, getFeedUrls } from '@/core/lazy/feed-manager';
 
 const CACHE_TTL = 30 * 60 * 1000;
 let loadedFeeds: FeedData[] = [];
@@ -53,7 +53,6 @@ function renderGridItems(items: FeedItem[]): void {
   const grid = getById<HTMLDivElement>('feedGrid');
   if (!grid) return;
 
-  const editFocused = document.activeElement?.id === 'feedEmptyEditBtn';
   grid.innerHTML = '';
 
   if (items.length === 0) {
@@ -65,24 +64,9 @@ function renderGridItems(items: FeedItem[]): void {
     message.dataset.i18n = hasSources ? 'feedEmptyTitle' : 'panelNoFeedSources';
     message.textContent = t(message.dataset.i18n, hasSources ? 'No feed items available' : 'No feed sources');
     status.append(message);
-    if (!hasSources) {
-      const edit = document.createElement('button');
-      edit.id = 'feedEmptyEditBtn';
-      edit.type = 'button';
-      edit.className = 'accent-btn';
-      edit.dataset.i18n = 'panelEditFeedSources';
-      edit.textContent = t(edit.dataset.i18n, 'Edit feed sources');
-      edit.addEventListener('click', () => openFeedModal(edit));
-      status.append(edit);
-    }
     grid.append(status);
+    return;
   }
-
-  if (editFocused) {
-    (getById<HTMLButtonElement>('feedEmptyEditBtn') ??
-      getById<HTMLButtonElement>('editFeedRssBtn'))?.focus({ preventScroll: true });
-  }
-  if (items.length === 0) return;
 
   const displayItems = items.slice(0, 25);
   const frag = document.createDocumentFragment();
