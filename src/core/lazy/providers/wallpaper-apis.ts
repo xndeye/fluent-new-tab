@@ -6,17 +6,10 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import { HOST_PERMISSIONS, checkPermission } from '@/core/shared/permissions';
 import { WallpaperType, WallpaperCacheEntry } from '@/core/shared/types';
 import { getWallpaperCache, setWallpaperCache } from '@/core/shared/state';
 
 export async function fetchDailyWallpaper(source: WallpaperType): Promise<string | null> {
-  const origins = HOST_PERMISSIONS[source as keyof typeof HOST_PERMISSIONS];
-  if (origins) {
-    const hasPerm = await checkPermission(origins);
-    if (!hasPerm) return null;
-  }
-
   const today = new Date().toISOString().slice(0, 10);
   const cacheKey = `wallpaper_cache_${source}`;
 

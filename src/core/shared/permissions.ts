@@ -13,46 +13,20 @@ export const HOST_PERMISSIONS: Record<string, string[]> = {
   suggestions: ['https://duckduckgo.com/*'],
 };
 
-function executePermissionAction(
-  action: 'contains' | 'request',
-  query: { origins?: string[]; permissions?: string[] },
-  actionName: string,
-): Promise<boolean> {
-  return new Promise((resolve) => {
-    const chromeApi = (window as any).chrome;
-    if (!chromeApi?.permissions?.[action]) {
-      console.warn('chrome.permissions API not available. Returning false.');
-      return resolve(false);
-    }
-
-    try {
-      chromeApi.permissions[action](query, (result: boolean) => {
-        if (chromeApi.runtime?.lastError) {
-          console.error(chromeApi.runtime.lastError);
-          resolve(false);
-        } else {
-          resolve(Boolean(result));
-        }
-      });
-    } catch (e) {
-      console.error(`Error ${actionName}:`, e);
-      resolve(false);
-    }
-  });
+export function requestPermission(origins: string[]): Promise<boolean> {
+  return chrome.permissions.request({ origins });
 }
 
-export async function checkPermission(origins: string[]): Promise<boolean> {
-  return executePermissionAction('contains', { origins }, 'checking permission');
+export function requestApiPermission(permissions: chrome.runtime.ManifestPermission[]): Promise<boolean> {
+  return chrome.permissions.request({ permissions });
 }
 
-export async function requestPermission(origins: string[]): Promise<boolean> {
-  return executePermissionAction('request', { origins }, 'requesting permission');
-}
-
-export async function requestApiPermission(permissions: string[]): Promise<boolean> {
-  return executePermissionAction('request', { permissions }, 'requesting API permission');
-}
-
-export async function checkApiPermission(permissions: string[]): Promise<boolean> {
-  return executePermissionAction('contains', { permissions }, 'checking API permission');
+export async function requestFeaturePermission(
+  origins: string[],
+  onGranted: () => void,
+  onDenied: () => void,
+): Promise<void> {
+  const granted = await requestPermission(origins);
+  if (granted) await onGranted();
+  else onDenied();
 }

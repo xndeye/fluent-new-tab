@@ -134,8 +134,9 @@ export function initPanel(): void {
   }
 
   for (const view of views) {
-    view.tab.addEventListener('click', () => {
+    view.tab.addEventListener('click', async () => {
       if (hasActivePopup()) return;
+      if (view === bookmarks && !(await requestApiPermission(['bookmarks']))) return;
       selected = view;
       if (open) render();
       else setOpen(true);
@@ -172,8 +173,9 @@ export function initPanel(): void {
     for (const view of views) view.tab.tabIndex = view === selected ? 0 : -1;
   });
   for (const trigger of triggers) {
-    trigger.addEventListener('click', () => {
+    trigger.addEventListener('click', async () => {
       if (hasActivePopup()) return;
+      if (!open && selected === bookmarks && !(await requestApiPermission(['bookmarks']))) return;
       setOpen(!open);
       if (open) selected?.tab.focus({ preventScroll: true });
     });

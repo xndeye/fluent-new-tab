@@ -7,7 +7,6 @@
  */
 
 import { performSearch } from '@/core/boot/search';
-import { HOST_PERMISSIONS, checkPermission } from '@/core/shared/permissions';
 
 interface SearchSuggestionRefs {
   suggestionsContainer: HTMLDivElement | null;
@@ -443,9 +442,6 @@ export function registerVoiceSearchEngine(options: {
 }
 
 export async function fetchSuggestionsFromService(query: string): Promise<string[]> {
-  const hasPerm = await checkPermission(HOST_PERMISSIONS.suggestions);
-  if (!hasPerm) return [];
-
   const url = `https://duckduckgo.com/ac/?q=${encodeURIComponent(query)}&type=list`;
   try {
     const response = await fetch(url);

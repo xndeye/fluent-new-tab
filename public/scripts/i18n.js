@@ -39,11 +39,6 @@ const bundledMessages = {
     '請在「更多選項」中填寫自架 API 網址。',
   ],
   hitokotoLoading: ['Loading quote…', '正在加载一言…', '正在載入一言…'],
-  hitokotoPermissionRequired: [
-    'Enable Hitokoto in Settings to grant access.',
-    '请在设置中启用一言并授权访问。',
-    '請在設定中啟用一言並授權存取。',
-  ],
   hitokotoError: [
     'Could not load a quote. Check the endpoint in More options.',
     '一言加载失败，请在「更多选项」中检查路线。',
@@ -54,11 +49,6 @@ const bundledMessages = {
   weatherInferLocation: ['Infer location', '推断位置', '推斷位置'],
   weatherCitySearchFailed: ['Could not search for cities', '无法搜索城市', '無法搜尋城市'],
   weatherLocationUnavailable: ['Choose a city in Settings', '请在设置中选择城市', '請在設定中選擇城市'],
-  weatherPermissionRequired: [
-    'Grant MSN Weather access in Settings',
-    '请在设置中授权 MSN 天气访问',
-    '請在設定中授權 MSN 天氣存取',
-  ],
   weatherLoadFailed: ['Could not load weather', '无法加载天气', '無法載入天氣'],
 };
 

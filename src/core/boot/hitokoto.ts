@@ -76,9 +76,7 @@ export async function renderHitokoto(wrapper: HTMLElement): Promise<void> {
     const response = await chrome.runtime.sendMessage<HitokotoMessage, HitokotoResponse>({ action: 'getHitokoto', url });
     if (request !== quoteRequest) return;
 
-    if (response === 'permission-required') {
-      renderStatus(wrapper, 'hitokotoPermissionRequired', 'Enable Hitokoto in Settings to grant access.');
-    } else if (response) {
+    if (response) {
       updatedAt = response.updatedAt;
       showHitokoto(wrapper, response.data);
     } else {

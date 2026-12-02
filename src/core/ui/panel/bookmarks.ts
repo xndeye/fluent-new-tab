@@ -6,7 +6,7 @@
 
 import { getById, getLocalizedWarningText, sanitizeUrl } from '@/core/shared/dom-utils';
 import { getBrowserFaviconUrl } from '@/core/shared/favicon-resolver';
-import { checkApiPermission, requestApiPermission } from '@/core/shared/permissions';
+import { requestApiPermission } from '@/core/shared/permissions';
 import { showToast, warningModal } from '@/core/ui/ui-components';
 
 const PAGE_SIZE = 48;
@@ -488,13 +488,11 @@ export function initBookmarksPanel(): (visible: boolean, open: boolean) => void 
       status.replaceChildren(loading);
     }
     try {
-      const allowed = await checkApiPermission(['bookmarks']);
-      if (currentRevision !== revision) return;
-      if (!allowed) {
+      const api = chrome.bookmarks;
+      if (!api) {
         showGrant();
         return;
       }
-      const api = chrome.bookmarks;
       const locations = await bookmarkRequest<BookmarkNode[]>((done) => {
         if (firefox) api.get(FIREFOX_ROOTS, done);
         else api.getChildren(api.ROOT_NODE_ID ?? '0', done);

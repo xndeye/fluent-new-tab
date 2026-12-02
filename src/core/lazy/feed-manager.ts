@@ -8,6 +8,7 @@
 
 import { getById, mountTemplate } from '@/core/shared/dom-utils';
 import { FeedContent, FeedData, FeedItem } from '@/core/shared/types';
+import { requestPermission } from '@/core/shared/permissions';
 
 const PLUS_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.25a.75.75 0 0 1 .75.75v7.25H20a.75.75 0 0 1 0 1.5h-7.25V20a.75.75 0 0 1-1.5 0v-7.25H4a.75.75 0 0 1 0-1.5h7.25V4a.75.75 0 0 1 .75-.75" fill="currentColor"/></svg>`;
 const DELETE_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 5h4a2 2 0 1 0-4 0M8.5 5a3.5 3.5 0 1 1 7 0h5.75a.75.75 0 0 1 0 1.5h-1.32l-1.17 12.111A3.75 3.75 0 0 1 15.026 22H8.974a3.75 3.75 0 0 1-3.733-3.389L4.07 6.5H2.75a.75.75 0 0 1 0-1.5zm2 4.75a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0zM14.25 9a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-1.5 0v-7.5a.75.75 0 0 1 .75-.75m-7.516 9.467a2.25 2.25 0 0 0 2.24 2.033h6.052a2.25 2.25 0 0 0 2.24-2.033L18.424 6.5H5.576z" fill="currentColor"/></svg>`;
@@ -314,13 +315,6 @@ export async function fetchAndValidateFeed(url: string): Promise<FeedData> {
   return { ...feed, items };
 }
 
-async function requestHostPermission(origin: string): Promise<boolean> {
-  const { checkPermission, requestPermission } = await import('@/core/shared/permissions');
-  const hasPerm = await checkPermission([origin]);
-  if (hasPerm) return true;
-  return requestPermission([origin]);
-}
-
 function updateCompleteButtonState(): void {
   const saveBtn = getById<HTMLButtonElement>('saveFeedModalBtn');
   if (!saveBtn) return;
@@ -423,7 +417,7 @@ function createFeedRow(initialVal = '', isValidated = false): HTMLElement {
     btn.disabled = true;
 
     try {
-      const granted = await requestHostPermission(origin);
+      const granted = await requestPermission([origin]);
       if (!granted) {
         btn.disabled = false;
         return;

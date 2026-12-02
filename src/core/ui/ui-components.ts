@@ -18,7 +18,6 @@ export interface WarningModalOptions {
   confirmText?: string;
   cancelText?: string;
   confirmVariant?: 'accent' | 'danger';
-  showPrivacyPolicy?: boolean;
   onConfirm: () => void;
   onCancel?: () => void;
 }
@@ -59,19 +58,7 @@ export class WarningModalManager {
     this.messageEl.textContent = '';
     this.messageEl.textContent = options.message;
 
-    if (options.showPrivacyPolicy) {
-      const privacyUrl = 'https://snw-mint.github.io/fluent-new-tab/privacy.html';
-      const link = document.createElement('a');
-      link.href = privacyUrl;
-      link.target = '_blank';
-      link.textContent = getLocalizedWarningText('privacyPolicyLabel', 'Read privacy policy');
-      link.style.display = 'inline-block';
-      link.style.marginTop = '8px';
-      link.style.color = 'var(--text-color)';
-      link.style.textDecoration = 'underline';
-      this.messageEl.appendChild(document.createElement('br'));
-      this.messageEl.appendChild(link);
-    } else if (options.learnMoreUrl) {
+    if (options.learnMoreUrl) {
       const link = document.createElement('a');
       link.href = options.learnMoreUrl;
       link.target = '_blank';
@@ -418,46 +405,5 @@ export function syncShortcutDropdownState(): void {
     const d = w.querySelector('.add-dropdown') as HTMLElement | null;
     const open = d ? activeShortcutDropdowns.has(d) : false;
     w.classList.toggle('active', open);
-  });
-}
-
-export async function requestFeaturePermissionUI(
-  feature: string | string[],
-  apiName: string,
-  onGranted: () => void,
-  onDenied: () => void,
-): Promise<void> {
-  const { HOST_PERMISSIONS, checkPermission, requestPermission } = await import('@/core/shared/permissions');
-
-  const origins = typeof feature === 'string' ? HOST_PERMISSIONS[feature] : feature;
-  if (!origins) {
-    onGranted();
-    return;
-  }
-
-  const hasPerm = await checkPermission(origins);
-  if (hasPerm) {
-    onGranted();
-    return;
-  }
-
-  warningModal.show({
-    title: getLocalizedWarningText('permissionRequiredTitle', 'Permission Required'),
-    message: getLocalizedWarningText(
-      'permissionRequiredMessage',
-      'To use this feature, Fluent New Tab needs permission to access "$API_NAME$". This ensures your privacy and security.',
-      { API_NAME: apiName },
-    ),
-    confirmText: getLocalizedWarningText('grantPermissionLabel', 'Grant Permission'),
-    cancelText: getLocalizedWarningText('btnCancel', 'Cancel'),
-    confirmVariant: 'accent',
-    showPrivacyPolicy: true,
-    onConfirm: () => {
-      requestPermission(origins).then((granted) => {
-        if (granted) onGranted();
-        else onDenied();
-      });
-    },
-    onCancel: onDenied,
   });
 }
