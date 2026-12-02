@@ -31,6 +31,7 @@ export const APP_KEYS: string[] = [
   'compactBarEnabled',
   'voiceSearchEnabled',
   'weatherUnit',
+  'weatherRoute',
   'wallpaperEnabled',
   'dualWallpaperEnabled',
   'wallpaperSource',

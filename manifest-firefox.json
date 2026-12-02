@@ -19,7 +19,8 @@
   "background": {
     "scripts": [
       "src/background.ts"
-    ]
+    ],
+    "type": "module"
   },
   "action": {
     "default_icon": "assets/icon-48.png"
@@ -30,7 +31,7 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "fluentnewtab@dreyw",
-      "strict_min_version": "109.0",
+      "strict_min_version": "112.0",
       "data_collection_permissions": {
         "required": [
           "none"
@@ -45,17 +46,16 @@
     "alarms"
   ],
   "optional_permissions": [
-    "bookmarks"
-  ],
-  "optional_host_permissions": [
+    "bookmarks",
     "https://duckduckgo.com/*",
     "https://peapix.com/*",
     "https://img.peapix.com/*",
     "https://commons.wikimedia.org/*",
     "https://upload.wikimedia.org/*",
-    "https://geocoding-api.open-meteo.com/*",
-    "https://api.open-meteo.com/*",
-    "https://air-quality-api.open-meteo.com/*",
+    "https://assets.msn.com/*",
+    "https://assets.msn.cn/*",
+    "https://v1.hitokoto.cn/*",
+    "https://international.v1.hitokoto.cn/*",
     "https://unsplash.snw-mint.workers.dev/*",
     "https://pexels.snw-mint.workers.dev/*",
     "https://*/*"

@@ -11,8 +11,6 @@ export const HOST_PERMISSIONS: Record<string, string[]> = {
   unsplash: ['https://unsplash.snw-mint.workers.dev/*'],
   pexels: ['https://pexels.snw-mint.workers.dev/*'],
   suggestions: ['https://duckduckgo.com/*'],
-  weather: ['https://geocoding-api.open-meteo.com/*', 'https://api.open-meteo.com/*'],
-  weatherAlerts: ['https://api.open-meteo.com/*', 'https://air-quality-api.open-meteo.com/*'],
 };
 
 function executePermissionAction(

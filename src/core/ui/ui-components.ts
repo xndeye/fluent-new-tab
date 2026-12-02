@@ -422,14 +422,14 @@ export function syncShortcutDropdownState(): void {
 }
 
 export async function requestFeaturePermissionUI(
-  feature: string,
+  feature: string | string[],
   apiName: string,
   onGranted: () => void,
   onDenied: () => void,
 ): Promise<void> {
   const { HOST_PERMISSIONS, checkPermission, requestPermission } = await import('@/core/shared/permissions');
 
-  const origins = HOST_PERMISSIONS[feature as keyof typeof HOST_PERMISSIONS];
+  const origins = typeof feature === 'string' ? HOST_PERMISSIONS[feature] : feature;
   if (!origins) {
     onGranted();
     return;

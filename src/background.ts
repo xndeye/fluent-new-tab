@@ -6,6 +6,16 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
+import { getHitokotoPermissionOrigin, HITOKOTO_CACHE_DURATION, parseHitokotoUrl } from '@/core/shared/hitokoto';
+import {
+  getMsnWeather,
+  getMsnWeatherOrigin,
+  getWeatherRequestKey,
+  WEATHER_REFRESH_INTERVAL,
+} from '@/core/shared/msn-weather';
+import type { HitokotoMessage, HitokotoQuote, HitokotoResponse } from '@/core/shared/hitokoto';
+import type { CachedData, WeatherMessage, WeatherResponse, WeatherSnapshot } from '@/core/shared/types';
+
 const UPDATE_NOTICE_PENDING_KEY = 'update_notice_pending';
 const UPDATE_NOTICE_VERSION_KEY = 'update_notice_version';
 const PERSISTENT_BACKUP_KEY = 'fluent_persistent_backup_v1';
@@ -37,6 +47,12 @@ const DEFAULT_INSTALL_PREFERENCES = {
   askAiEnabled: 'false',
 };
 
+const loadWeather = createCachedLoader<WeatherSnapshot, 'permission-required' | 'location-unavailable'>(
+  'weatherSnapshot',
+  WEATHER_REFRESH_INTERVAL,
+);
+const loadHitokoto = createCachedLoader<HitokotoQuote, 'permission-required'>('hitokotoQuote', HITOKOTO_CACHE_DURATION);
+
 chrome.runtime.onInstalled.addListener((details) => {
   chrome.runtime.setUninstallURL('https://snw-mint.github.io/fluent-new-tab/uninstall.html');
 
@@ -52,6 +68,7 @@ chrome.runtime.onInstalled.addListener((details) => {
 
   if (details.reason === 'update') {
     const version = chrome.runtime.getManifest().version;
+    void chrome.alarms.clear('weatherAlertsFetch');
 
     chrome.storage.local.set({
       [UPDATE_NOTICE_PENDING_KEY]: true,
@@ -64,108 +81,83 @@ chrome.action.onClicked.addListener(() => {
   chrome.tabs.create({});
 });
 
-chrome.runtime.onMessage.addListener((message, _sender, _sendResponse) => {
-  if (message.action === 'updateWeatherAlertsStatus') {
-    if (message.enabled) {
-      chrome.storage.local.set({
-        fluent_city_lat: message.lat,
-        fluent_city_lon: message.lon,
-      });
-
-      chrome.alarms.create('weatherAlertsFetch', { periodInMinutes: 60 });
-      fetchAndEvaluateAlerts(message.lat, message.lon);
-    } else {
-      chrome.alarms.clear('weatherAlertsFetch');
-      chrome.storage.local.remove('currentWeatherAlert');
-    }
-  }
-});
-
-chrome.alarms.onAlarm.addListener((alarm) => {
-  if (alarm.name === 'weatherAlertsFetch') {
-    chrome.storage.local.get(['fluent_city_lat', 'fluent_city_lon'], (data) => {
-      if (data.fluent_city_lat && data.fluent_city_lon) {
-        fetchAndEvaluateAlerts(data.fluent_city_lat, data.fluent_city_lon);
-      }
-    });
-  }
-});
-
-async function fetchAndEvaluateAlerts(lat, lon) {
-  try {
-    const climateUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,windgusts_10m,weathercode,uv_index&timezone=auto&forecast_hours=14`;
-    const airUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&hourly=us_aqi,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&timezone=auto&forecast_hours=14`;
-
-    const [climateRes, airRes] = await Promise.all([
-      fetch(climateUrl).then((res) => res.json()),
-      fetch(airUrl).then((res) => res.json()),
-    ]);
-
-    let activeAlert = null;
-
-    const codes = climateRes.hourly.weathercode;
-    const hasStorm = codes.some((code) => [65, 75, 95, 96, 99].includes(code));
-    if (hasStorm) activeAlert = { type: 'storm', value: null };
-
-    if (!activeAlert) {
-      const gusts = climateRes.hourly.windgusts_10m;
-      const maxGust = Math.max(...gusts);
-      if (maxGust >= 45) activeAlert = { type: 'wind_high', value: Math.round(maxGust) };
-    }
-
-    if (!activeAlert && airRes?.hourly?.us_aqi) {
-      const maxAqi = Math.max(...airRes.hourly.us_aqi);
-      if (maxAqi >= 101) activeAlert = { type: 'air_quality_bad', value: Math.round(maxAqi) };
-    }
-
-    if (!activeAlert) {
-      const uvIndexes = climateRes.hourly.uv_index;
-      const maxUv = Math.max(...uvIndexes);
-      if (maxUv >= 6) activeAlert = { type: 'uv_high', value: Math.round(maxUv) };
-    }
-
-    if (!activeAlert) {
-      const temps = climateRes.hourly.temperature_2m;
-      const maxTemp = Math.max(...temps);
-      const minTemp = Math.min(...temps);
-      const currentTemp = temps[0];
-
-      if (currentTemp - minTemp >= 5) {
-        activeAlert = { type: 'temp_drop', value: Math.round(minTemp) };
-      } else if (maxTemp - currentTemp >= 5) {
-        activeAlert = { type: 'temp_rise', value: Math.round(maxTemp) };
-      }
-    }
-
-    if (!activeAlert && airRes.hourly) {
-      const pollens = [
-        'alder_pollen',
-        'birch_pollen',
-        'grass_pollen',
-        'mugwort_pollen',
-        'olive_pollen',
-        'ragweed_pollen',
-      ];
-      for (const pollen of pollens) {
-        if (!airRes.hourly[pollen]) continue;
-        const values = airRes.hourly[pollen];
-        const maxPollen = Math.max(...values);
-        if (maxPollen >= 25) {
-          activeAlert = { type: 'pollen_high', value: pollen };
-          break;
+chrome.runtime.onMessage.addListener((message: WeatherMessage | HitokotoMessage, _sender, sendResponse) => {
+  let result: Promise<WeatherResponse | HitokotoResponse>;
+  switch (message.action) {
+    case 'getWeather': {
+      const { city, options } = message;
+      result = loadWeather(getWeatherRequestKey(city, options), async () => {
+        if (!(await chrome.permissions.contains({ origins: [getMsnWeatherOrigin(options.route)] }))) {
+          return 'permission-required';
         }
-      }
+        return getMsnWeather(city, options);
+      });
+      break;
     }
-
-    chrome.storage.local.set({
-      currentWeatherAlert: activeAlert
-        ? {
-            ...activeAlert,
-            timestamp: Date.now(),
-          }
-        : null,
-    });
-  } catch (e) {
-    console.error('Weather Alerts Fetch Error:', e);
+    case 'getHitokoto':
+      result = loadHitokoto(message.url, () => fetchQuote(message.url));
+      break;
+    default:
+      return;
   }
+
+  void result.then(sendResponse, (error) => {
+    console.error('Could not load widget data', { action: message.action, error });
+    sendResponse(null);
+  });
+  return true;
+});
+
+function createCachedLoader<T extends object, Failure extends string>(storageKey: string, maxAge: number) {
+  type Result = CachedData<T> | Failure;
+  const pending = new Map<string, Promise<Result>>();
+
+  async function readOrFetch(key: string, load: () => Promise<T | Failure>): Promise<Result> {
+    const stored = await chrome.storage.local.get(storageKey);
+    const cached = stored[storageKey] as CachedData<T> | undefined;
+    if (cached?.key === key && Date.now() - cached.updatedAt < maxAge) return cached;
+
+    let data: T | Failure;
+    try {
+      data = await load();
+    } catch (error) {
+      console.warn('Retrying widget request', { storageKey, error });
+      data = await load();
+    }
+    if (typeof data === 'string') return data;
+
+    const cache: CachedData<T> = { key, updatedAt: Date.now(), data };
+    await chrome.storage.local.set({ [storageKey]: cache });
+    return cache;
+  }
+
+  return (key: string, load: () => Promise<T | Failure>): Promise<Result> => {
+    const existing = pending.get(key);
+    if (existing) return existing;
+
+    const result = readOrFetch(key, load).finally(() => {
+      pending.delete(key);
+    });
+    pending.set(key, result);
+    return result;
+  };
+}
+
+async function fetchQuote(requestUrl: string): Promise<HitokotoQuote | 'permission-required'> {
+  const url = parseHitokotoUrl(requestUrl);
+  if (!url) throw new TypeError('Invalid Hitokoto API URL');
+
+  const origin = getHitokotoPermissionOrigin(url);
+  if (origin && !(await chrome.permissions.contains({ origins: [origin] }))) return 'permission-required';
+
+  const response = await fetch(url, { cache: 'no-store' });
+  if (!response.ok) throw new Error(`Hitokoto API returned HTTP ${response.status}`);
+  const data: unknown = await response.json();
+  if (!data || typeof data !== 'object' || !('hitokoto' in data) || typeof data.hitokoto !== 'string' || !data.hitokoto.trim()) {
+    throw new TypeError('Hitokoto API response is missing quote text');
+  }
+
+  const author = 'from_who' in data && typeof data.from_who === 'string' ? data.from_who.trim() : '';
+  const source = 'from' in data && typeof data.from === 'string' ? data.from.trim() : '';
+  return { text: data.hitokoto, attribution: [author, source].filter(Boolean).join(' · ') };
 }
