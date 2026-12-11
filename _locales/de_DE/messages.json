@@ -54,19 +54,19 @@
     "message": "Hintergrundbild"
   },
   "uploadOption": {
-    "message": "Bild hochladen"
+    "message": "Hochladen"
   },
   "uploadBtnText": {
     "message": "Hochladen"
   },
   "overlayLabel": {
-    "message": "Bildüberlagerung"
+    "message": "Hintergrundüberlagerung"
   },
   "surfaceTintLabel": {
     "message": "Oberflächenfärbung"
   },
   "fetchingImagePlaceholder": {
-    "message": "Bild von $SOURCE$ wird geladen...",
+    "message": "Hintergrundbild von $SOURCE$ wird geladen...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Hintergrundunschärfe"
+  },
+  "timeFormatLabel": {
+    "message": "Zeitformat"
+  },
+  "timeFormat24": {
+    "message": "24 Stunden"
+  },
+  "timeFormat24Sec": {
+    "message": "24 Stunden mit Sekunden"
+  },
+  "timeFormat12": {
+    "message": "12 Stunden"
+  },
+  "timeFormat12Sec": {
+    "message": "12 Stunden mit Sekunden"
+  },
+  "timeFormatCustom": {
+    "message": "Benutzerdefiniert"
+  },
+  "customPatternLabel": {
+    "message": "Benutzerdefiniertes Muster"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Zeitzone"
+  },
+  "timezonePlaceholder": {
+    "message": "Lokale PC-Zeit"
+  },
+  "alertAirQualityBad": {
+    "message": "Schlechte Luftqualität (AQI: $VALUE$) erwartet.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentation"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Erfahren Sie, wie Sie Fluent New Tab verwenden."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Speicherfehler"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Das Hintergrundbild konnte nicht in IndexedDB gespeichert werden. Der Browserspeicher ist möglicherweise voll oder eingeschränkt."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Hintergrund pausieren"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Hintergrund abspielen"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Bei niedrigem Akkustand pausieren (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Bild oder Video hierher ziehen oder"
+  },
+  "readRecommendations": {
+    "message": "Empfehlungen lesen"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Erweitert"
+  },
+  "feedRssTitle": {
+    "message": "Feeds bearbeiten"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS- oder ATOM-URL"
+  },
+  "feedAddField": {
+    "message": "Feld hinzufügen"
+  },
+  "feedEmptyDesc": {
+    "message": "Öffnen Sie Einstellungen > Feed > RSS bearbeiten, um Ihre Quellen einzurichten."
+  },
+  "feedErrorTitle": {
+    "message": "Feed-Fehler"
+  },
+  "feedErrorDesc": {
+    "message": "RSS-Feed konnte nicht geladen oder verarbeitet werden. Bitte prüfen Sie die URL."
+  },
+  "btnUndo": {
+    "message": "Rückgängig"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Kauf mir einen Kaffee"
+  },
+  "discussionsTitle": {
+    "message": "Diskussionen"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Hintergrund nach Design trennen"
   }
 }

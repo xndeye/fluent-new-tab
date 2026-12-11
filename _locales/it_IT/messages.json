@@ -54,19 +54,19 @@
     "message": "Sfondo"
   },
   "uploadOption": {
-    "message": "Carica immagine"
+    "message": "Carica"
   },
   "uploadBtnText": {
     "message": "Carica"
   },
   "overlayLabel": {
-    "message": "Sovrapposizione immagine"
+    "message": "Sovrapposizione sfondo"
   },
   "surfaceTintLabel": {
     "message": "Tinta superficie"
   },
   "fetchingImagePlaceholder": {
-    "message": "Caricamento dell'immagine da $SOURCE$...",
+    "message": "Caricamento sfondo da $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Sfocatura sfondo"
+  },
+  "timeFormatLabel": {
+    "message": "Formato ora"
+  },
+  "timeFormat24": {
+    "message": "24 ore"
+  },
+  "timeFormat24Sec": {
+    "message": "24 ore con secondi"
+  },
+  "timeFormat12": {
+    "message": "12 ore"
+  },
+  "timeFormat12Sec": {
+    "message": "12 ore con secondi"
+  },
+  "timeFormatCustom": {
+    "message": "Personalizzato"
+  },
+  "customPatternLabel": {
+    "message": "Formato personalizzato"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Fuso orario"
+  },
+  "timezonePlaceholder": {
+    "message": "Ora locale del PC"
+  },
+  "alertAirQualityBad": {
+    "message": "Prevista scarsa qualità dell'aria (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Documentazione"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Scopri come usare Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Errore di archiviazione"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Impossibile salvare lo sfondo in IndexedDB. Lo spazio di archiviazione del browser potrebbe essere pieno o limitato."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Metti in pausa lo sfondo"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Riproduci lo sfondo"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Metti in pausa con batteria scarica (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Trascina qui un'immagine o un video o"
+  },
+  "readRecommendations": {
+    "message": "Leggi i consigli"
+  },
+  "feedModeMinimal": {
+    "message": "Minimale"
+  },
+  "feedModeExpanded": {
+    "message": "Espanso"
+  },
+  "feedRssTitle": {
+    "message": "Modifica feed"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS o ATOM"
+  },
+  "feedAddField": {
+    "message": "Aggiungi campo"
+  },
+  "feedEmptyDesc": {
+    "message": "Apri Impostazioni > Feed > Modifica RSS per configurare le tue fonti."
+  },
+  "feedErrorTitle": {
+    "message": "Errore feed"
+  },
+  "feedErrorDesc": {
+    "message": "Impossibile recuperare o analizzare il feed RSS. Controlla l'URL."
+  },
+  "btnUndo": {
+    "message": "Annulla"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Offrimi un caffè"
+  },
+  "discussionsTitle": {
+    "message": "Discussioni"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Separa sfondo per tema"
   }
 }

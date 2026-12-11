@@ -54,19 +54,19 @@
     "message": "Papel de parede"
   },
   "uploadOption": {
-    "message": "Upload de Imagem"
+    "message": "Upload"
   },
   "uploadBtnText": {
     "message": "Upload"
   },
   "overlayLabel": {
-    "message": "Sobreposição de imagem"
+    "message": "Sobreposição de fundo"
   },
   "surfaceTintLabel": {
     "message": "Tom da Superfície"
   },
   "fetchingImagePlaceholder": {
-    "message": "Carregando a imagem da $SOURCE$...",
+    "message": "Carregando papel de parede de $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -924,5 +924,41 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Desfoque de fundo"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Erro de Armazenamento"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Falha ao salvar o papel de parede no IndexedDB. O armazenamento do navegador pode estar cheio ou restrito."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pausar papel de parede"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Reproduzir papel de parede"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pausar com bateria baixa (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Arraste uma imagem ou vídeo aqui ou"
+  },
+  "btnUndo": {
+    "message": "Desfazer"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Apoie com um café"
+  },
+  "discussionsTitle": {
+    "message": "Discussões"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Separar papel de parede por tema"
   }
 }

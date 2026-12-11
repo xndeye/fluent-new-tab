@@ -54,19 +54,19 @@
     "message": "Baggrund"
   },
   "uploadOption": {
-    "message": "Upload billede"
+    "message": "Upload"
   },
   "uploadBtnText": {
     "message": "Upload"
   },
   "overlayLabel": {
-    "message": "Billedoverlejring"
+    "message": "Baggrundsoverlejring"
   },
   "surfaceTintLabel": {
     "message": "Overfladefarve"
   },
   "fetchingImagePlaceholder": {
-    "message": "Henter billedet fra $SOURCE$...",
+    "message": "Henter baggrund fra $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Baggrundssløring"
+  },
+  "timeFormatLabel": {
+    "message": "Tidsformat"
+  },
+  "timeFormat24": {
+    "message": "24 timer"
+  },
+  "timeFormat24Sec": {
+    "message": "24 timer med sekunder"
+  },
+  "timeFormat12": {
+    "message": "12 timer"
+  },
+  "timeFormat12Sec": {
+    "message": "12 timer med sekunder"
+  },
+  "timeFormatCustom": {
+    "message": "Brugerdefineret"
+  },
+  "customPatternLabel": {
+    "message": "Brugerdefineret mønster"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Tidszone"
+  },
+  "timezonePlaceholder": {
+    "message": "Lokal PC-tid"
+  },
+  "alertAirQualityBad": {
+    "message": "Dårlig luftkvalitet (AQI: $VALUE$) forventes.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentation"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Lær hvordan du bruger Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Lagerfejl"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Kunne ikke gemme baggrunden i IndexedDB. Din browsers lagerplads er muligvis fuld eller begrænset."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Sæt baggrund på pause"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Afspil baggrund"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Sæt på pause ved lavt batteri (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Træk et billede eller en video herhen eller"
+  },
+  "readRecommendations": {
+    "message": "Læs anbefalinger"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Udvidet"
+  },
+  "feedRssTitle": {
+    "message": "Rediger feeds"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS- eller ATOM-URL"
+  },
+  "feedAddField": {
+    "message": "Tilføj felt"
+  },
+  "feedEmptyDesc": {
+    "message": "Åbn Indstillinger > Feed > Rediger RSS for at konfigurere dine kilder."
+  },
+  "feedErrorTitle": {
+    "message": "Feed-fejl"
+  },
+  "feedErrorDesc": {
+    "message": "Kunne ikke hente eller fortolke RSS-feedet. Tjek venligst URL-adressen."
+  },
+  "btnUndo": {
+    "message": "Fortryd"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Køb mig en kaffe"
+  },
+  "discussionsTitle": {
+    "message": "Diskussioner"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Separat baggrund efter tema"
   }
 }

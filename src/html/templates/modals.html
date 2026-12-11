@@ -9,32 +9,23 @@
         </a>
       </div>
 
-      <div class="switch-row wallpaper-theme-switch-row">
-        <label for="toggleThemeWallpaper" class="setting-label-small">Separate wallpaper by theme</label>
-        <label class="switch">
-          <input type="checkbox" id="toggleThemeWallpaper" />
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <div class="modal-divider"></div>
-
       <div id="wallpaperSingleDropzoneWrapper" class="dropzones-single-wrapper">
         <div class="wallpaper-dropzone" id="wallpaperDropzone">
-          <input type="file" id="wallpaperEditFileInput" accept="image/png, image/jpeg, image/webp" style="display: none" />
+          <input type="file" id="wallpaperEditFileInput" accept="image/png, image/jpeg, image/webp, video/mp4, video/webm" style="display: none" />
 
           <div class="dropzone-empty" id="wallpaperDropzoneEmpty">
             <svg class="dropzone-icon" width="48" height="48" viewBox="0 0 24 24">
               <use href="#icon-image" />
             </svg>
             <span class="dropzone-text">
-              <span data-i18n="visualSearchDragText">Drag an image here or</span>
+              <span data-i18n="wallpaperDragText">Drag an image or video here or</span>
               <span data-i18n="visualSearchUploadLink">upload a file</span>
             </span>
           </div>
 
           <div class="dropzone-preview hidden" id="wallpaperDropzonePreview">
             <img id="wallpaperPreviewThumb" class="dropzone-thumb" alt="Wallpaper Preview" />
+            <video id="wallpaperPreviewVideo" class="dropzone-thumb hidden" muted playsinline preload="metadata"></video>
             <div class="dropzone-actions">
               <button type="button" id="editWallpaperThumbBtn" class="dropzone-action-btn edit-btn" title="Change">
                 <svg class="icon-outline" width="18" height="18" viewBox="0 0 24 24">
@@ -64,7 +55,7 @@
 
             <div class="dropzone-empty" id="wallpaperDropzoneEmptyLight">
               <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24">
-                <use href="#icon-image" />
+                <use href="#icon-weather-sunny" />
               </svg>
               <span class="dropzone-text">
                 <span data-i18n="visualSearchDragText">Drag an image here or</span>
@@ -86,10 +77,6 @@
               </div>
             </div>
           </div>
-          <div class="dual-card-label">
-            <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-weather-sunny" /></svg>
-            <span>Light</span>
-          </div>
         </div>
 
         <div class="dual-dropzone-item">
@@ -98,7 +85,7 @@
 
             <div class="dropzone-empty" id="wallpaperDropzoneEmptyDark">
               <svg class="dropzone-icon" width="28" height="28" viewBox="0 0 24 24">
-                <use href="#icon-image" />
+                <use href="#icon-weather-moon" />
               </svg>
               <span class="dropzone-text">
                 <span data-i18n="visualSearchDragText">Drag an image here or</span>
@@ -120,11 +107,19 @@
               </div>
             </div>
           </div>
-          <div class="dual-card-label">
-            <svg width="14" height="14" viewBox="0 0 24 24"><use href="#icon-weather-moon" /></svg>
-            <span>Dark</span>
-          </div>
         </div>
+      </div>
+
+      <div class="switch-row wallpaper-theme-switch-row">
+        <label for="toggleThemeWallpaper" class="setting-label-small" data-i18n="separateWallpaperByThemeLabel">Separate wallpaper by theme</label>
+        <label class="fluent-checkbox">
+          <input type="checkbox" id="toggleThemeWallpaper" />
+          <span class="checkbox-box" aria-hidden="true">
+            <svg>
+              <use href="#icon-checkmark" />
+            </svg>
+          </span>
+        </label>
       </div>
 
       <div class="modal-actions">

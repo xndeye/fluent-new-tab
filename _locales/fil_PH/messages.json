@@ -54,19 +54,19 @@
     "message": "Wallpaper"
   },
   "uploadOption": {
-    "message": "Upload Image"
+    "message": "Upload"
   },
   "uploadBtnText": {
     "message": "Upload"
   },
   "overlayLabel": {
-    "message": "Image Overlay"
+    "message": "Background Overlay"
   },
   "surfaceTintLabel": {
     "message": "Surface Tint"
   },
   "fetchingImagePlaceholder": {
-    "message": "Fini-fetch ang $SOURCE$ na image...",
+    "message": "Fetching $SOURCE$ wallpaper...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Background Blur"
+  },
+  "timeFormatLabel": {
+    "message": "Format ng oras"
+  },
+  "timeFormat24": {
+    "message": "24 na oras"
+  },
+  "timeFormat24Sec": {
+    "message": "24 na oras na may segundo"
+  },
+  "timeFormat12": {
+    "message": "12 oras"
+  },
+  "timeFormat12Sec": {
+    "message": "12 oras na may segundo"
+  },
+  "timeFormatCustom": {
+    "message": "Custom"
+  },
+  "customPatternLabel": {
+    "message": "Custom na pattern"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Timezone"
+  },
+  "timezonePlaceholder": {
+    "message": "Lokal na oras ng PC"
+  },
+  "alertAirQualityBad": {
+    "message": "Inaasahan ang masamang kalidad ng hangin (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentasyon"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Alamin kung paano gamitin ang Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Error sa Storage"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Nabigong i-save ang wallpaper sa IndexedDB. Maaaring puno o limitado ang storage ng iyong browser."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "I-pause ang wallpaper"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "I-play ang wallpaper"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "I-pause kapag mababa ang baterya (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "I-drag ang larawan o video rito o"
+  },
+  "readRecommendations": {
+    "message": "Basahin ang mga rekomendasyon"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Pinalawak"
+  },
+  "feedRssTitle": {
+    "message": "I-edit ang mga Feed"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS o ATOM URL"
+  },
+  "feedAddField": {
+    "message": "Magdagdag ng field"
+  },
+  "feedEmptyDesc": {
+    "message": "Buksan ang Mga Setting > Feed > I-edit ang RSS upang i-configure ang iyong mga source."
+  },
+  "feedErrorTitle": {
+    "message": "Error sa Feed"
+  },
+  "feedErrorDesc": {
+    "message": "Nabigong kunin o i-parse ang RSS feed. Pakisuri ang URL."
+  },
+  "btnUndo": {
+    "message": "I-undo"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Ilibre ako ng kape"
+  },
+  "discussionsTitle": {
+    "message": "Mga Talakayan"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Paghiwalayin ang wallpaper ayon sa tema"
   }
 }

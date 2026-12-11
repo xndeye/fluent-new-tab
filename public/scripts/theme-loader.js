@@ -41,15 +41,16 @@
 
   document.documentElement.style.setProperty('--wallpaper-overlay', String(overlayOpacity));
 
+  const wallpaperSource = localStorage.getItem('wallpaperSource') || 'local';
+  const wallpaperType = localStorage.getItem('wallpaperType') || 'upload';
+  const wallpaperIsVideo = localStorage.getItem('wallpaperIsVideo') === 'true' || wallpaperType === 'pixabay';
+
   const rawBlur = localStorage.getItem('wallpaperBlur') || '0';
   const blurVal = parseFloat(rawBlur) || 0;
-  if (blurVal > 0) {
+  if (blurVal > 0 && !wallpaperIsVideo) {
     document.documentElement.style.setProperty('--wallpaper-blur', `blur(${blurVal}px)`);
     document.documentElement.setAttribute('data-wallpaper-blur', 'true');
   }
-
-  const wallpaperSource = localStorage.getItem('wallpaperSource') || 'local';
-  const wallpaperType = localStorage.getItem('wallpaperType') || 'upload';
 
   function applyEarlyWallpaper(url, id) {
     if (!url) return Promise.resolve(null);
@@ -80,6 +81,9 @@
   }
 
   if (wallpaperSource === 'api') {
+    if (wallpaperType === 'pixabay') {
+      return;
+    }
     const cacheKey = `wallpaper_cache_${wallpaperType}`;
     const cacheDuration = 10 * 60 * 60 * 1000;
 
@@ -111,10 +115,17 @@
           key = isDark ? 'custom_wallpaper_dark' : 'custom_wallpaper_light';
         }
 
-        const req = indexedDB.open('FluentNewTabDB', 1);
+        const req = indexedDB.open('FluentNewTabDB', 2);
+        req.onupgradeneeded = function (e) {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('wallpapers')) {
+            db.createObjectStore('wallpapers');
+          }
+        };
         req.onerror = () => resolve(null);
         req.onsuccess = function (e) {
           const db = e.target.result;
+          db.onversionchange = () => db.close();
           if (!db.objectStoreNames.contains('wallpapers')) {
             resolve(null);
             return;
@@ -126,6 +137,10 @@
           getReq.onsuccess = function () {
             const blob = getReq.result;
             if (blob) {
+              if (blob.type && blob.type.startsWith('video/')) {
+                resolve(null);
+                return;
+              }
               if (localStorage.getItem('wallpaper_local_cache')) {
                 localStorage.removeItem('wallpaper_local_cache');
               }
@@ -135,6 +150,10 @@
               fallbackReq.onerror = () => resolve(null);
               fallbackReq.onsuccess = function () {
                 if (fallbackReq.result) {
+                  if (fallbackReq.result.type && fallbackReq.result.type.startsWith('video/')) {
+                    resolve(null);
+                    return;
+                  }
                   if (localStorage.getItem('wallpaper_local_cache')) {
                     localStorage.removeItem('wallpaper_local_cache');
                   }

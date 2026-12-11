@@ -54,19 +54,19 @@
     "message": "Ταπετσαρία"
   },
   "uploadOption": {
-    "message": "Μεταφόρτωση εικόνας"
+    "message": "Μεταφόρτωση"
   },
   "uploadBtnText": {
     "message": "Μεταφόρτωση"
   },
   "overlayLabel": {
-    "message": "Επικάλυψη εικόνας"
+    "message": "Επικάλυψη φόντου"
   },
   "surfaceTintLabel": {
     "message": "Απόχρωση επιφάνειας"
   },
   "fetchingImagePlaceholder": {
-    "message": "Λήψη εικόνας από τη διεύθυνση $SOURCE$...",
+    "message": "Φόρτωση ταπετσαρίας από $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Θάμπωμα φόντου"
+  },
+  "timeFormatLabel": {
+    "message": "Μορφή ώρας"
+  },
+  "timeFormat24": {
+    "message": "24 ώρες"
+  },
+  "timeFormat24Sec": {
+    "message": "24 ώρες με δευτερόλεπτα"
+  },
+  "timeFormat12": {
+    "message": "12 ώρες"
+  },
+  "timeFormat12Sec": {
+    "message": "12 ώρες με δευτερόλεπτα"
+  },
+  "timeFormatCustom": {
+    "message": "Προσαρμοσμένη"
+  },
+  "customPatternLabel": {
+    "message": "Προσαρμοσμένο μοτίβο"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Ζώνη ώρας"
+  },
+  "timezonePlaceholder": {
+    "message": "Τοπική ώρα υπολογιστή"
+  },
+  "alertAirQualityBad": {
+    "message": "Αναμένεται κακή ποιότητα αέρα (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Τεκμηρίωση"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Μάθετε πώς να χρησιμοποιείτε το Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Σφάλμα αποθήκευσης"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Αποτυχία αποθήκευσης της ταπετσαρίας στο IndexedDB. Ο χώρος αποθήκευσης του προγράμματος περιήγησης ενδέχεται να είναι πλήρης ή περιορισμένος."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Παύση ταπετσαρίας"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Αναπαραγωγή ταπετσαρίας"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Παύση σε χαμηλή μπαταρία (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Σύρετε μια εικόνα ή ένα βίντεο εδώ ή"
+  },
+  "readRecommendations": {
+    "message": "Διαβάστε τις προτάσεις"
+  },
+  "feedModeMinimal": {
+    "message": "Ελάχιστη"
+  },
+  "feedModeExpanded": {
+    "message": "Εκτεταμένη"
+  },
+  "feedRssTitle": {
+    "message": "Επεξεργασία ροών"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS ή ATOM"
+  },
+  "feedAddField": {
+    "message": "Προσθήκη πεδίου"
+  },
+  "feedEmptyDesc": {
+    "message": "Ανοίξτε Ρυθμίσεις > Ροή > Επεξεργασία RSS για να ρυθμίσετε τις πηγές σας."
+  },
+  "feedErrorTitle": {
+    "message": "Σφάλμα ροής"
+  },
+  "feedErrorDesc": {
+    "message": "Αποτυχία ανάκτησης ή ανάλυσης της ροής RSS. Ελέγξτε το URL."
+  },
+  "btnUndo": {
+    "message": "Αναίρεση"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Κέρασε έναν καφέ"
+  },
+  "discussionsTitle": {
+    "message": "Συζητήσεις"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Ξεχωριστή ταπετσαρία ανά θέμα"
   }
 }

@@ -54,19 +54,19 @@
     "message": "桌布"
   },
   "uploadOption": {
-    "message": "上傳圖片"
+    "message": "上傳"
   },
   "uploadBtnText": {
     "message": "上傳"
   },
   "overlayLabel": {
-    "message": "影像疊加"
+    "message": "背景疊加"
   },
   "surfaceTintLabel": {
     "message": "表面色調"
   },
   "fetchingImagePlaceholder": {
-    "message": "正在載入 $SOURCE$ 圖片...",
+    "message": "正在取得 $SOURCE$ 桌布...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "背景模糊"
+  },
+  "timeFormatLabel": {
+    "message": "時間格式"
+  },
+  "timeFormat24": {
+    "message": "24 小時制"
+  },
+  "timeFormat24Sec": {
+    "message": "24 小時制（含秒）"
+  },
+  "timeFormat12": {
+    "message": "12 小時制"
+  },
+  "timeFormat12Sec": {
+    "message": "12 小時制（含秒）"
+  },
+  "timeFormatCustom": {
+    "message": "自訂"
+  },
+  "customPatternLabel": {
+    "message": "自訂格式"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "時區"
+  },
+  "timezonePlaceholder": {
+    "message": "本機電腦時間"
+  },
+  "alertAirQualityBad": {
+    "message": "預計空氣品質不佳（AQI：$VALUE$）。",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "說明文件"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "了解如何使用 Fluent New Tab。"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "儲存空間錯誤"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "無法將桌布儲存至 IndexedDB。您的瀏覽器儲存空間可能已滿或受到限制。"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "暫停桌布"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "播放桌布"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "低電量時暫停 (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "將圖片或影片拖曳至此處，或"
+  },
+  "readRecommendations": {
+    "message": "閱讀建議"
+  },
+  "feedModeMinimal": {
+    "message": "精簡"
+  },
+  "feedModeExpanded": {
+    "message": "展開"
+  },
+  "feedRssTitle": {
+    "message": "編輯訂閱源"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS 或 ATOM 網址"
+  },
+  "feedAddField": {
+    "message": "新增欄位"
+  },
+  "feedEmptyDesc": {
+    "message": "請開啟 設定 > 訂閱動態 > 編輯 RSS 來設定您的來源。"
+  },
+  "feedErrorTitle": {
+    "message": "訂閱源錯誤"
+  },
+  "feedErrorDesc": {
+    "message": "無法取得或解析 RSS 訂閱源。請檢查網址。"
+  },
+  "btnUndo": {
+    "message": "復原"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "請我喝杯咖啡"
+  },
+  "discussionsTitle": {
+    "message": "討論區"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "依佈景主題分開設定桌布"
   }
 }

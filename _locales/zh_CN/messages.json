@@ -54,7 +54,7 @@
     "message": "壁纸"
   },
   "uploadOption": {
-    "message": "上传图片"
+    "message": "上传"
   },
   "uploadBtnText": {
     "message": "上传"
@@ -66,7 +66,7 @@
     "message": "表面色调"
   },
   "fetchingImagePlaceholder": {
-    "message": "正在加载 $SOURCE$ 图片...",
+    "message": "正在获取 $SOURCE$ 壁纸...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "此书签地址无法在这里打开"
+  },
+  "blurLabel": {
+    "message": "背景模糊"
+  },
+  "timeFormatLabel": {
+    "message": "时间格式"
+  },
+  "timeFormat24": {
+    "message": "24小时制"
+  },
+  "timeFormat24Sec": {
+    "message": "24小时制（含秒）"
+  },
+  "timeFormat12": {
+    "message": "12小时制"
+  },
+  "timeFormat12Sec": {
+    "message": "12小时制（含秒）"
+  },
+  "timeFormatCustom": {
+    "message": "自定义"
+  },
+  "customPatternLabel": {
+    "message": "自定义格式"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "时区"
+  },
+  "timezonePlaceholder": {
+    "message": "本地电脑时间"
+  },
+  "alertAirQualityBad": {
+    "message": "预计空气质量较差（AQI：$VALUE$）。",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "文档"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "了解如何使用 Fluent New Tab。"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "存储错误"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "无法将壁纸保存到 IndexedDB。您的浏览器存储空间可能已满或受到限制。"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "暂停壁纸"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "播放壁纸"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "低电量时暂停 (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "将图片或视频拖放到此处，或"
+  },
+  "readRecommendations": {
+    "message": "阅读建议"
+  },
+  "feedModeMinimal": {
+    "message": "精简"
+  },
+  "feedModeExpanded": {
+    "message": "展开"
+  },
+  "feedRssTitle": {
+    "message": "编辑订阅源"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS 或 ATOM 链接"
+  },
+  "feedAddField": {
+    "message": "添加字段"
+  },
+  "feedEmptyDesc": {
+    "message": "打开 设置 > 订阅源 > 编辑 RSS 以配置您的信息源。"
+  },
+  "feedErrorTitle": {
+    "message": "订阅源错误"
+  },
+  "feedErrorDesc": {
+    "message": "无法获取或解析 RSS 订阅源。请检查链接。"
+  },
+  "btnUndo": {
+    "message": "撤销"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "请我喝杯咖啡"
+  },
+  "discussionsTitle": {
+    "message": "讨论"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "按主题分开设置壁纸"
   }
 }

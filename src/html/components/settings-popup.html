@@ -169,15 +169,16 @@
     <div id="wallpaperSourceContainer" class="display-sub-setting">
       <div class="fluent-select-container">
         <button type="button" class="fluent-select-trigger" data-target="wallpaperSource">
-          <span class="fluent-select-value" data-i18n="uploadOption">Upload Image</span>
+          <span class="fluent-select-value" data-i18n="uploadOption">Upload</span>
           <span class="fluent-select-arrow"></span>
         </button>
         <select id="wallpaperSource" class="settings-select hidden-native-select" aria-label="Image Source">
-          <option value="upload" data-i18n="uploadOption">Upload Image</option>
+          <option value="upload" data-i18n="uploadOption">Upload</option>
           <option value="bing">Bing</option>
           <option value="wikimedia">Wikimedia Commons</option>
           <option value="unsplash">Unsplash</option>
           <option value="pexels">Pexels</option>
+          <option value="pixabay">Pixabay (Video)</option>
         </select>
       </div>
     </div>
@@ -195,8 +196,19 @@
         </svg>
       </div>
       <div class="setting-content collapsed" id="overlay-slider-container">
+        <div class="switch-row child-setting" id="wallpaperBatteryPauseRow" style="margin-bottom: 0.75rem">
+          <label for="toggleWallpaperBatteryPause" class="setting-label-small" data-i18n="pauseOnLowBatteryLabel">Pause on low battery (30%)</label>
+          <label class="fluent-checkbox">
+            <input type="checkbox" id="toggleWallpaperBatteryPause" />
+            <span class="checkbox-box" aria-hidden="true">
+              <svg>
+                <use href="#icon-checkmark" />
+              </svg>
+            </span>
+          </label>
+        </div>
         <div class="slider-row child-setting" id="wallpaperOverlayRow">
-          <label for="wallpaper-overlay-slider" class="setting-label-small" data-i18n="overlayLabel">Image
+          <label for="wallpaper-overlay-slider" class="setting-label-small" data-i18n="overlayLabel">Background
             Overlay</label>
           <div class="slider-wrapper">
             <input type="range" id="wallpaper-overlay-slider" class="fluent-slider" min="0" max="100" step="1"
@@ -205,7 +217,7 @@
           </div>
         </div>
         <div class="slider-row child-setting" id="wallpaperBlurRow" style="margin-top: 0.4rem">
-          <label for="wallpaperBlurSlider" class="setting-label-small" data-i18n="blurLabel">Image Blur</label>
+          <label for="wallpaperBlurSlider" class="setting-label-small" data-i18n="blurLabel">Background Blur</label>
           <div class="slider-wrapper">
             <input type="range" id="wallpaperBlurSlider" class="fluent-slider" min="0" max="40" step="1" value="0" />
             <span class="fluent-slider-value" id="wallpaperBlurVal">0</span>
@@ -925,7 +937,7 @@
       </a>
       <a href="https://github.com/snw-mint/fluent-new-tab/discussions" target="_blank" rel="noopener noreferrer"
         class="footer-link footer-help-link" title="Discussions" aria-label="Discussions">
-        <span data-i18n="bmcTitle">Discussions</span>
+        <span data-i18n="discussionsTitle">Discussions</span>
       </a>
       <a href="https://github.com/snw-mint/fluent-new-tab/issues/new?template=bug_report.yml" target="_blank"
         rel="noopener noreferrer" class="footer-link footer-help-link" title="Report a Bug" aria-label="Help">

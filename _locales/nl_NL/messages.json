@@ -54,19 +54,19 @@
     "message": "Achtergrond"
   },
   "uploadOption": {
-    "message": "Afbeelding uploaden"
+    "message": "Uploaden"
   },
   "uploadBtnText": {
     "message": "Uploaden"
   },
   "overlayLabel": {
-    "message": "Afbeeldingsoverlay"
+    "message": "Achtergrondoverlay"
   },
   "surfaceTintLabel": {
     "message": "Oppervlaktetint"
   },
   "fetchingImagePlaceholder": {
-    "message": "Afbeelding ophalen van $SOURCE$...",
+    "message": "Achtergrond van $SOURCE$ ophalen...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Achtergrondvervaging"
+  },
+  "timeFormatLabel": {
+    "message": "Tijdnotatie"
+  },
+  "timeFormat24": {
+    "message": "24 uur"
+  },
+  "timeFormat24Sec": {
+    "message": "24 uur met seconden"
+  },
+  "timeFormat12": {
+    "message": "12 uur"
+  },
+  "timeFormat12Sec": {
+    "message": "12 uur met seconden"
+  },
+  "timeFormatCustom": {
+    "message": "Aangepast"
+  },
+  "customPatternLabel": {
+    "message": "Aangepast patroon"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Tijdzone"
+  },
+  "timezonePlaceholder": {
+    "message": "Lokale pc-tijd"
+  },
+  "alertAirQualityBad": {
+    "message": "Slechte luchtkwaliteit (AQI: $VALUE$) verwacht.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Documentatie"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Leer hoe je Fluent New Tab gebruikt."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Opslagfout"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Kan de achtergrond niet opslaan in IndexedDB. De opslag van je browser is mogelijk vol of beperkt."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Achtergrond pauzeren"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Achtergrond afspelen"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pauzeren bij bijna lege batterij (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Sleep een afbeelding of video hierheen of"
+  },
+  "readRecommendations": {
+    "message": "Aanbevelingen lezen"
+  },
+  "feedModeMinimal": {
+    "message": "Minimaal"
+  },
+  "feedModeExpanded": {
+    "message": "Uitgebreid"
+  },
+  "feedRssTitle": {
+    "message": "Feeds bewerken"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS- of ATOM-URL"
+  },
+  "feedAddField": {
+    "message": "Veld toevoegen"
+  },
+  "feedEmptyDesc": {
+    "message": "Open Instellingen > Feed > RSS bewerken om je bronnen in te stellen."
+  },
+  "feedErrorTitle": {
+    "message": "Feed-fout"
+  },
+  "feedErrorDesc": {
+    "message": "Kan de RSS-feed niet ophalen of verwerken. Controleer de URL."
+  },
+  "btnUndo": {
+    "message": "Ongedaan maken"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Koop een koffie voor mij"
+  },
+  "discussionsTitle": {
+    "message": "Discussies"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Aparte achtergrond per thema"
   }
 }

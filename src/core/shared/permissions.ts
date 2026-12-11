@@ -10,6 +10,7 @@ export const HOST_PERMISSIONS: Record<string, string[]> = {
   wikimedia: ['https://commons.wikimedia.org/*', 'https://upload.wikimedia.org/'],
   unsplash: ['https://unsplash.snw-mint.workers.dev/*'],
   pexels: ['https://pexels.snw-mint.workers.dev/*'],
+  pixabay: ['https://pixabay.snw-mint.workers.dev/*', 'https://cdn.pixabay.com/*'],
   suggestions: ['https://duckduckgo.com/*'],
 };
 

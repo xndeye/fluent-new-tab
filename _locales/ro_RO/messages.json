@@ -54,19 +54,19 @@
     "message": "Tapet"
   },
   "uploadOption": {
-    "message": "Încarcă imagine"
+    "message": "Încarcă"
   },
   "uploadBtnText": {
     "message": "Încarcă"
   },
   "overlayLabel": {
-    "message": "Suprapunere imagine"
+    "message": "Suprapunere fundal"
   },
   "surfaceTintLabel": {
     "message": "Nuanță suprafață"
   },
   "fetchingImagePlaceholder": {
-    "message": "Se încarcă imaginea de la $SOURCE$...",
+    "message": "Se încarcă fundalul de pe $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Estompare fundal"
+  },
+  "timeFormatLabel": {
+    "message": "Format oră"
+  },
+  "timeFormat24": {
+    "message": "24 ore"
+  },
+  "timeFormat24Sec": {
+    "message": "24 ore cu secunde"
+  },
+  "timeFormat12": {
+    "message": "12 ore"
+  },
+  "timeFormat12Sec": {
+    "message": "12 ore cu secunde"
+  },
+  "timeFormatCustom": {
+    "message": "Personalizat"
+  },
+  "customPatternLabel": {
+    "message": "Model personalizat"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Fus orar"
+  },
+  "timezonePlaceholder": {
+    "message": "Ora locală a PC-ului"
+  },
+  "alertAirQualityBad": {
+    "message": "Se așteaptă o calitate slabă a aerului (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Documentație"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Află cum să folosești Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Eroare de stocare"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Nu s-a putut salva imaginea de fundal în IndexedDB. Spațiul de stocare al browserului poate fi plin sau restricționat."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pune pe pauză fundalul"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Redă fundalul"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pune pe pauză la baterie descărcată (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Trage o imagine sau un videoclip aici sau"
+  },
+  "readRecommendations": {
+    "message": "Citește recomandările"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Extins"
+  },
+  "feedRssTitle": {
+    "message": "Editează fluxurile"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS sau ATOM"
+  },
+  "feedAddField": {
+    "message": "Adaugă câmp"
+  },
+  "feedEmptyDesc": {
+    "message": "Deschide Setări > Flux > Editează RSS pentru a configura sursele."
+  },
+  "feedErrorTitle": {
+    "message": "Eroare flux"
+  },
+  "feedErrorDesc": {
+    "message": "Nu s-a putut prelua sau analiza fluxul RSS. Verifică URL-ul."
+  },
+  "btnUndo": {
+    "message": "Anulează"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Cumpără-mi o cafea"
+  },
+  "discussionsTitle": {
+    "message": "Discuții"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Fundal separat după temă"
   }
 }

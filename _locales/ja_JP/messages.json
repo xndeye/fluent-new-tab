@@ -54,19 +54,19 @@
     "message": "壁紙"
   },
   "uploadOption": {
-    "message": "画像をアップロード"
+    "message": "アップロード"
   },
   "uploadBtnText": {
     "message": "アップロード"
   },
   "overlayLabel": {
-    "message": "画像オーバーレイ"
+    "message": "背景オーバーレイ"
   },
   "surfaceTintLabel": {
     "message": "表面の色合い"
   },
   "fetchingImagePlaceholder": {
-    "message": "$SOURCE$ の画像を取得中...",
+    "message": "$SOURCE$ の壁紙を取得中...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "背景のぼかし"
+  },
+  "timeFormatLabel": {
+    "message": "時刻の形式"
+  },
+  "timeFormat24": {
+    "message": "24時間"
+  },
+  "timeFormat24Sec": {
+    "message": "24時間（秒あり）"
+  },
+  "timeFormat12": {
+    "message": "12時間"
+  },
+  "timeFormat12Sec": {
+    "message": "12時間（秒あり）"
+  },
+  "timeFormatCustom": {
+    "message": "カスタム"
+  },
+  "customPatternLabel": {
+    "message": "カスタムパターン"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "タイムゾーン"
+  },
+  "timezonePlaceholder": {
+    "message": "ローカルPC時刻"
+  },
+  "alertAirQualityBad": {
+    "message": "大気質の悪化（AQI: $VALUE$）が予想されます。",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "ドキュメント"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Fluent New Tab の使い方を学ぶ。"
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "ストレージエラー"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "壁紙を IndexedDB に保存できませんでした。ブラウザのストレージがいっぱいか制限されている可能性があります。"
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "壁紙を一時停止"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "壁紙を再生"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "バッテリー残量低下時に一時停止 (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "画像または動画をここにドラッグするか、"
+  },
+  "readRecommendations": {
+    "message": "推奨事項を読む"
+  },
+  "feedModeMinimal": {
+    "message": "最小"
+  },
+  "feedModeExpanded": {
+    "message": "展開"
+  },
+  "feedRssTitle": {
+    "message": "フィードを編集"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS または ATOM URL"
+  },
+  "feedAddField": {
+    "message": "フィールドを追加"
+  },
+  "feedEmptyDesc": {
+    "message": "設定 > フィード > RSSを編集 を開いてソースを設定してください。"
+  },
+  "feedErrorTitle": {
+    "message": "フィードエラー"
+  },
+  "feedErrorDesc": {
+    "message": "RSSフィードの取得または解析に失敗しました。URLを確認してください。"
+  },
+  "btnUndo": {
+    "message": "元に戻す"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "コーヒーをおごる"
+  },
+  "discussionsTitle": {
+    "message": "ディスカッション"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "テーマ別に壁紙を分ける"
   }
 }

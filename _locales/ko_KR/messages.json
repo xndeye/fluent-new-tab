@@ -54,19 +54,19 @@
     "message": "배경화면"
   },
   "uploadOption": {
-    "message": "이미지 업로드"
+    "message": "업로드"
   },
   "uploadBtnText": {
     "message": "업로드"
   },
   "overlayLabel": {
-    "message": "이미지 오버레이"
+    "message": "배경 오버레이"
   },
   "surfaceTintLabel": {
     "message": "표면 색조"
   },
   "fetchingImagePlaceholder": {
-    "message": "$SOURCE$ 이미지 불러오는 중...",
+    "message": "$SOURCE$ 배경화면 불러오는 중...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -882,5 +882,83 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "배경 흐림"
+  },
+  "timeFormatLabel": {
+    "message": "시간 형식"
+  },
+  "timeFormat24": {
+    "message": "24시간"
+  },
+  "timeFormat24Sec": {
+    "message": "24시간(초 포함)"
+  },
+  "timeFormat12": {
+    "message": "12시간"
+  },
+  "timeFormat12Sec": {
+    "message": "12시간(초 포함)"
+  },
+  "timeFormatCustom": {
+    "message": "사용자 지정"
+  },
+  "customPatternLabel": {
+    "message": "사용자 지정 패턴"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "시간대"
+  },
+  "timezonePlaceholder": {
+    "message": "로컬 PC 시간"
+  },
+  "alertAirQualityBad": {
+    "message": "대기질 나쁨(AQI: $VALUE$)이 예상됩니다.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "저장소 오류"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "배경화면을 IndexedDB에 저장하지 못했습니다. 브라우저 저장 공간이 가득 찼거나 제한되어 있을 수 있습니다."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "배경화면 일시중지"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "배경화면 재생"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "배터리 부족 시 일시중지 (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "이미지 또는 동영상을 여기로 드래그하거나"
+  },
+  "readRecommendations": {
+    "message": "권장 사항 읽기"
+  },
+  "btnUndo": {
+    "message": "실행 취소"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "커피 한 잔 후원하기"
+  },
+  "discussionsTitle": {
+    "message": "토론"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "테마별 배경화면 분리"
   }
 }

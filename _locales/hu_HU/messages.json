@@ -54,19 +54,19 @@
     "message": "Háttérkép"
   },
   "uploadOption": {
-    "message": "Kép feltöltése"
+    "message": "Feltöltés"
   },
   "uploadBtnText": {
     "message": "Feltöltés"
   },
   "overlayLabel": {
-    "message": "Kép átfedés"
+    "message": "Háttér átfedés"
   },
   "surfaceTintLabel": {
     "message": "Felület színezése"
   },
   "fetchingImagePlaceholder": {
-    "message": "A $SOURCE$ kép betöltése...",
+    "message": "$SOURCE$ háttérkép betöltése...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Háttér elmosása"
+  },
+  "timeFormatLabel": {
+    "message": "Időformátum"
+  },
+  "timeFormat24": {
+    "message": "24 órás"
+  },
+  "timeFormat24Sec": {
+    "message": "24 órás másodpercekkel"
+  },
+  "timeFormat12": {
+    "message": "12 órás"
+  },
+  "timeFormat12Sec": {
+    "message": "12 órás másodpercekkel"
+  },
+  "timeFormatCustom": {
+    "message": "Egyéni"
+  },
+  "customPatternLabel": {
+    "message": "Egyéni minta"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Időzóna"
+  },
+  "timezonePlaceholder": {
+    "message": "Helyi számítógép ideje"
+  },
+  "alertAirQualityBad": {
+    "message": "Rossz levegőminőség (AQI: $VALUE$) várható.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentáció"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Tanuld meg a Fluent New Tab használatát."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Tárhelyhiba"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Nem sikerült menteni a háttérképet az IndexedDB-be. A böngésző tárhelye megtelt vagy korlátozott lehet."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Háttérkép szüneteltetése"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Háttérkép lejátszása"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Szüneteltetés alacsony akkumulátornál (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Húzz ide egy képet vagy videót, vagy"
+  },
+  "readRecommendations": {
+    "message": "Ajánlások elolvasása"
+  },
+  "feedModeMinimal": {
+    "message": "Minimális"
+  },
+  "feedModeExpanded": {
+    "message": "Kibontott"
+  },
+  "feedRssTitle": {
+    "message": "Hírfolyamok szerkesztése"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS vagy ATOM URL"
+  },
+  "feedAddField": {
+    "message": "Mező hozzáadása"
+  },
+  "feedEmptyDesc": {
+    "message": "Nyisd meg a Beállítások > Hírfolyam > RSS szerkesztése menüt a források megadásához."
+  },
+  "feedErrorTitle": {
+    "message": "Hírfolyam hiba"
+  },
+  "feedErrorDesc": {
+    "message": "Nem sikerült lekérni vagy feldolgozni az RSS-hírfolyamot. Ellenőrizd az URL-t."
+  },
+  "btnUndo": {
+    "message": "Visszavonás"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Hívj meg egy kávéra"
+  },
+  "discussionsTitle": {
+    "message": "Beszélgetések"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Külön háttérkép témánként"
   }
 }

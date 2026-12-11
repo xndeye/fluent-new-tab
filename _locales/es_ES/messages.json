@@ -51,19 +51,19 @@
     "message": "Fondo de pantalla"
   },
   "uploadOption": {
-    "message": "Subir imagen"
+    "message": "Subir"
   },
   "uploadBtnText": {
     "message": "Subir"
   },
   "overlayLabel": {
-    "message": "Superposición de imágenes"
+    "message": "Superposición de fondo"
   },
   "surfaceTintLabel": {
     "message": "Tinte de superficie"
   },
   "fetchingImagePlaceholder": {
-    "message": "Cargando la imagen de $SOURCE$...",
+    "message": "Cargando fondo de pantalla de $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -273,129 +273,6 @@
   },
   "updateNoticeChangelog": {
     "message": "Ver registro de cambios"
-  },
-  "wallpaperSourceLabel": {
-    "message": "Fuente de la imagen"
-  },
-  "nosourceOption": {
-    "message": "Sin fuente"
-  },
-  "accentWallpaperOption": {
-    "message": "Extraer del fondo de pantalla"
-  },
-  "iconsStyleLabel": {
-    "message": "Estilo de icono"
-  },
-  "rowsLabel": {
-    "message": "Filas"
-  },
-  "ecosystemLabel": {
-    "message": "Ecosistema"
-  },
-  "searchBarStyleLabe": {
-    "message": "Estilo de la barra de búsqueda"
-  },
-  "reduceBlurOption": {
-    "message": "Reducir el desenfoque"
-  },
-  "interfaceLanguageLabel": {
-    "message": "Idioma de la interfaz"
-  },
-  "warningDeleteFolderTitle": {
-    "message": "Eliminar carpeta"
-  },
-  "warningDeleteFolderMessage": {
-    "message": "¿Está seguro de que desea eliminar la carpeta «$FOLDER$»? Se eliminarán todos los accesos directos que contiene.",
-    "placeholders": {
-      "folder": {
-        "content": "$1",
-        "example": "Work"
-      }
-    }
-  },
-  "warningDeleteFoldersTitle": {
-    "message": "¿Desactivar carpetas?"
-  },
-  "warningDeleteFoldersMessage": {
-    "message": "Se eliminarán todas las carpetas y sus accesos directos. Esto no se puede deshacer a menos que tengas una copia de seguridad."
-  },
-  "warningDeleteFoldersConfirm": {
-    "message": "Eliminar carpetas"
-  },
-  "warningKeepEnabled": {
-    "message": "Mantener habilitado"
-  },
-  "warningAddEcosystemAppsTitle": {
-    "message": "¿Añadir apps de $ECOSYSTEM$?",
-    "placeholders": {
-      "ecosystem": {
-        "content": "$1",
-        "example": "Google Workspace"
-      }
-    }
-  },
-  "warningAddEcosystemAppsMessage": {
-    "message": "Esto creará una carpeta con 9 apps de $ECOSYSTEM$ en tus accesos directos. ¿Continuar?",
-    "placeholders": {
-      "ecosystem": {
-        "content": "$1",
-        "example": "Google Workspace"
-      }
-    }
-  },
-  "warningAddFolderConfirm": {
-    "message": "Añadir carpeta"
-  },
-  "launcherNoAppsTitle": {
-    "message": "No hay aplicaciones disponibles"
-  },
-  "launcherNoAppsAvailable": {
-    "message": "No hay aplicaciones disponibles para este ecosistema."
-  },
-  "shortcutsLimitReached": {
-    "message": "¡Se ha alcanzado el límite de accesos directos!"
-  },
-  "warningGridFullTitle": {
-    "message": "La red está llena"
-  },
-  "warningGridFullMessage": {
-    "message": "Has alcanzado el límite máximo de accesos directos de $LIMIT$ en la pantalla principal. Elimina algunos elementos o agrúpalos en una carpeta para liberar espacio.",
-    "placeholders": {
-      "limit": {
-        "content": "$1",
-        "example": "40"
-      }
-    }
-  },
-  "warningFolderFullTitle": {
-    "message": "La carpeta está llena"
-  },
-  "warningFolderFullMessage": {
-    "message": "Esta carpeta ha alcanzado el límite absoluto de $LIMIT$ elementos. Elimine algunos accesos directos antes de añadir otros nuevos.",
-    "placeholders": {
-      "limit": {
-        "content": "$1",
-        "example": "39"
-      }
-    }
-  },
-  "warningRestoreBackupTitle": {
-    "message": "¿Restaurar copia de seguridad?"
-  },
-  "warningRestoreBackupMessage": {
-    "message": "Esto sustituirá su configuración actual y sus accesos directos por los datos del archivo de copia de seguridad."
-  },
-  "warningRestoreBackupConfirm": {
-    "message": "Restaurar"
-  },
-  "backupExportSuccess": {
-    "message": "Configuración guardada en el archivo"
-  },
-  "warningInvalidBackupMessage": {
-    "message": "El archivo seleccionado no es una copia de seguridad válida."
-  },
-  "warningClose": {
-    "message": "Cerrar"
   },
   "gridFullTitle": {
     "message": "La red está llena"
@@ -978,5 +855,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Desenfoque de fondo"
+  },
+  "timeFormatLabel": {
+    "message": "Formato de hora"
+  },
+  "timeFormat24": {
+    "message": "24 horas"
+  },
+  "timeFormat24Sec": {
+    "message": "24 horas con segundos"
+  },
+  "timeFormat12": {
+    "message": "12 horas"
+  },
+  "timeFormat12Sec": {
+    "message": "12 horas con segundos"
+  },
+  "timeFormatCustom": {
+    "message": "Personalizado"
+  },
+  "customPatternLabel": {
+    "message": "Patrón personalizado"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Zona horaria"
+  },
+  "timezonePlaceholder": {
+    "message": "Hora local del PC"
+  },
+  "alertAirQualityBad": {
+    "message": "Se espera mala calidad del aire (ICA: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Documentación"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Aprende a usar Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Error de almacenamiento"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "No se pudo guardar el fondo de pantalla en IndexedDB. El almacenamiento de tu navegador podría estar lleno o restringido."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pausar fondo de pantalla"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Reproducir fondo de pantalla"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pausar con batería baja (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Arrastra una imagen o video aquí o"
+  },
+  "readRecommendations": {
+    "message": "Leer recomendaciones"
+  },
+  "feedModeMinimal": {
+    "message": "Mínimo"
+  },
+  "feedModeExpanded": {
+    "message": "Expandido"
+  },
+  "feedRssTitle": {
+    "message": "Editar feeds"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL de RSS o ATOM"
+  },
+  "feedAddField": {
+    "message": "Añadir campo"
+  },
+  "feedEmptyDesc": {
+    "message": "Abre Configuración > Feed > Editar RSS para configurar tus fuentes."
+  },
+  "feedErrorTitle": {
+    "message": "Error del feed"
+  },
+  "feedErrorDesc": {
+    "message": "No se pudo obtener o procesar el feed RSS. Verifica la URL."
+  },
+  "btnUndo": {
+    "message": "Deshacer"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Invítame a un café"
+  },
+  "discussionsTitle": {
+    "message": "Discusiones"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Separar fondo de pantalla por tema"
   }
 }

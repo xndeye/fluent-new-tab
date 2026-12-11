@@ -54,19 +54,19 @@
     "message": "Tapeta"
   },
   "uploadOption": {
-    "message": "Nahrát obrázek"
+    "message": "Nahrát"
   },
   "uploadBtnText": {
     "message": "Nahrát"
   },
   "overlayLabel": {
-    "message": "Překrytí obrázku"
+    "message": "Překrytí pozadí"
   },
   "surfaceTintLabel": {
     "message": "Odstín povrchu"
   },
   "fetchingImagePlaceholder": {
-    "message": "Načítání obrázku z adresy $SOURCE$...",
+    "message": "Načítání tapety z $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Rozmazání pozadí"
+  },
+  "timeFormatLabel": {
+    "message": "Formát času"
+  },
+  "timeFormat24": {
+    "message": "24 hodin"
+  },
+  "timeFormat24Sec": {
+    "message": "24 hodin se sekundami"
+  },
+  "timeFormat12": {
+    "message": "12 hodin"
+  },
+  "timeFormat12Sec": {
+    "message": "12 hodin se sekundami"
+  },
+  "timeFormatCustom": {
+    "message": "Vlastní"
+  },
+  "customPatternLabel": {
+    "message": "Vlastní vzor"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Časové pásmo"
+  },
+  "timezonePlaceholder": {
+    "message": "Místní čas PC"
+  },
+  "alertAirQualityBad": {
+    "message": "Očekává se špatná kvalita ovzduší (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentace"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Naučte se používat Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Chyba úložiště"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Nepodařilo se uložit tapetu do IndexedDB. Úložiště prohlížeče může být plné nebo omezené."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pozastavit tapetu"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Přehrát tapetu"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pozastavit při nízké baterii (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Přetáhněte sem obrázek nebo video nebo"
+  },
+  "readRecommendations": {
+    "message": "Přečíst doporučení"
+  },
+  "feedModeMinimal": {
+    "message": "Minimální"
+  },
+  "feedModeExpanded": {
+    "message": "Rozšířený"
+  },
+  "feedRssTitle": {
+    "message": "Upravit kanály"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS nebo ATOM"
+  },
+  "feedAddField": {
+    "message": "Přidat pole"
+  },
+  "feedEmptyDesc": {
+    "message": "Otevřete Nastavení > Kanál > Upravit RSS pro konfiguraci zdrojů."
+  },
+  "feedErrorTitle": {
+    "message": "Chyba kanálu"
+  },
+  "feedErrorDesc": {
+    "message": "Nepodařilo se načíst nebo zpracovat RSS kanál. Zkontrolujte prosím URL."
+  },
+  "btnUndo": {
+    "message": "Zpět"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Kup mi kávu"
+  },
+  "discussionsTitle": {
+    "message": "Diskuse"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Oddělená tapeta podle motivu"
   }
 }

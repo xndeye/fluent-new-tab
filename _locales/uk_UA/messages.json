@@ -54,19 +54,19 @@
     "message": "Шпалери"
   },
   "uploadOption": {
-    "message": "Завантажити зображення"
+    "message": "Завантажити"
   },
   "uploadBtnText": {
     "message": "Завантажити"
   },
   "overlayLabel": {
-    "message": "Накладення зображення"
+    "message": "Накладення фону"
   },
   "surfaceTintLabel": {
     "message": "Відтінок поверхні"
   },
   "fetchingImagePlaceholder": {
-    "message": "Завантажується зображення з $SOURCE$...",
+    "message": "Завантаження шпалер із $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Розмиття фону"
+  },
+  "timeFormatLabel": {
+    "message": "Формат часу"
+  },
+  "timeFormat24": {
+    "message": "24 години"
+  },
+  "timeFormat24Sec": {
+    "message": "24 години із секундами"
+  },
+  "timeFormat12": {
+    "message": "12 годин"
+  },
+  "timeFormat12Sec": {
+    "message": "12 годин із секундами"
+  },
+  "timeFormatCustom": {
+    "message": "Власний"
+  },
+  "customPatternLabel": {
+    "message": "Власний шаблон"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Часовий пояс"
+  },
+  "timezonePlaceholder": {
+    "message": "Місцевий час ПК"
+  },
+  "alertAirQualityBad": {
+    "message": "Очікується погана якість повітря (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Документація"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Дізнайтеся, як користуватися Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Помилка сховища"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Не вдалося зберегти шпалери в IndexedDB. Сховище браузера може бути заповнене або обмежене."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Призупинити шпалери"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Відтворити шпалери"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Пауза за низького заряду (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Перетягніть зображення або відео сюди або"
+  },
+  "readRecommendations": {
+    "message": "Читати рекомендації"
+  },
+  "feedModeMinimal": {
+    "message": "Мінімальний"
+  },
+  "feedModeExpanded": {
+    "message": "Розширений"
+  },
+  "feedRssTitle": {
+    "message": "Редагувати стрічки"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS або ATOM"
+  },
+  "feedAddField": {
+    "message": "Додати поле"
+  },
+  "feedEmptyDesc": {
+    "message": "Відкрийте Налаштування > Стрічка > Редагувати RSS, щоб налаштувати джерела."
+  },
+  "feedErrorTitle": {
+    "message": "Помилка стрічки"
+  },
+  "feedErrorDesc": {
+    "message": "Не вдалося завантажити або обробити RSS-стрічку. Перевірте URL."
+  },
+  "btnUndo": {
+    "message": "Скасувати"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Пригостити кавою"
+  },
+  "discussionsTitle": {
+    "message": "Обговорення"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Окремі шпалери для тем"
   }
 }

@@ -54,19 +54,19 @@
     "message": "Duvar kağıdı"
   },
   "uploadOption": {
-    "message": "Resim Yükle"
+    "message": "Yükle"
   },
   "uploadBtnText": {
     "message": "Yükle"
   },
   "overlayLabel": {
-    "message": "Görüntü Kaplaması"
+    "message": "Arka Plan Kaplaması"
   },
   "surfaceTintLabel": {
     "message": "Yüzey Tonu"
   },
   "fetchingImagePlaceholder": {
-    "message": "$SOURCE$ adresindeki resim yükleniyor...",
+    "message": "$SOURCE$ duvar kağıdı yükleniyor...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Arka Plan Bulanıklığı"
+  },
+  "timeFormatLabel": {
+    "message": "Saat biçimi"
+  },
+  "timeFormat24": {
+    "message": "24 saat"
+  },
+  "timeFormat24Sec": {
+    "message": "Saniyeli 24 saat"
+  },
+  "timeFormat12": {
+    "message": "12 saat"
+  },
+  "timeFormat12Sec": {
+    "message": "Saniyeli 12 saat"
+  },
+  "timeFormatCustom": {
+    "message": "Özel"
+  },
+  "customPatternLabel": {
+    "message": "Özel desen"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Saat dilimi"
+  },
+  "timezonePlaceholder": {
+    "message": "Yerel bilgisayar saati"
+  },
+  "alertAirQualityBad": {
+    "message": "Kötü hava kalitesi (AQI: $VALUE$) bekleniyor.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Belgeler"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Fluent New Tab kullanımını öğrenin."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Depolama Hatası"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Duvar kağıdı IndexedDB'ye kaydedilemedi. Tarayıcı depolama alanınız dolu veya kısıtlı olabilir."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Duvar kağıdını duraklat"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Duvar kağıdını oynat"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Düşük pilde duraklat (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Bir görsel veya video buraya sürükleyin veya"
+  },
+  "readRecommendations": {
+    "message": "Önerileri oku"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Genişletilmiş"
+  },
+  "feedRssTitle": {
+    "message": "Akışları Düzenle"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS veya ATOM URL"
+  },
+  "feedAddField": {
+    "message": "Alan ekle"
+  },
+  "feedEmptyDesc": {
+    "message": "Kaynaklarınızı yapılandırmak için Ayarlar > Akış > RSS Düzenle yolunu açın."
+  },
+  "feedErrorTitle": {
+    "message": "Akış Hatası"
+  },
+  "feedErrorDesc": {
+    "message": "RSS akışı alınamadı veya ayrıştırılamadı. Lütfen URL adresini kontrol edin."
+  },
+  "btnUndo": {
+    "message": "Geri Al"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Bana bir kahve ısmarla"
+  },
+  "discussionsTitle": {
+    "message": "Tartışmalar"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Temaya göre ayrı duvar kağıdı"
   }
 }

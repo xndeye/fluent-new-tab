@@ -54,19 +54,19 @@
     "message": "Bakgrundsbild"
   },
   "uploadOption": {
-    "message": "Ladda upp bild"
+    "message": "Ladda upp"
   },
   "uploadBtnText": {
     "message": "Ladda upp"
   },
   "overlayLabel": {
-    "message": "Bildöverlägg"
+    "message": "Bakgrundsöverlägg"
   },
   "surfaceTintLabel": {
     "message": "Ytfärg"
   },
   "fetchingImagePlaceholder": {
-    "message": "Hämtar bilden från $SOURCE$...",
+    "message": "Hämtar bakgrund från $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Bakgrundsoskärpa"
+  },
+  "timeFormatLabel": {
+    "message": "Tidsformat"
+  },
+  "timeFormat24": {
+    "message": "24 timmar"
+  },
+  "timeFormat24Sec": {
+    "message": "24 timmar med sekunder"
+  },
+  "timeFormat12": {
+    "message": "12 timmar"
+  },
+  "timeFormat12Sec": {
+    "message": "12 timmar med sekunder"
+  },
+  "timeFormatCustom": {
+    "message": "Anpassat"
+  },
+  "customPatternLabel": {
+    "message": "Anpassat mönster"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Tidszon"
+  },
+  "timezonePlaceholder": {
+    "message": "Lokal datortid"
+  },
+  "alertAirQualityBad": {
+    "message": "Dålig luftkvalitet (AQI: $VALUE$) förväntas.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentation"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Lär dig hur du använder Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Lagringsfel"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Det gick inte att spara bakgrundsbilden i IndexedDB. Webbläsarens lagring kan vara full eller begränsad."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Pausa bakgrundsbild"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Spela bakgrundsbild"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Pausa vid lågt batteri (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Dra en bild eller video hit eller"
+  },
+  "readRecommendations": {
+    "message": "Läs rekommendationer"
+  },
+  "feedModeMinimal": {
+    "message": "Minimal"
+  },
+  "feedModeExpanded": {
+    "message": "Utökad"
+  },
+  "feedRssTitle": {
+    "message": "Redigera flöden"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS- eller ATOM-URL"
+  },
+  "feedAddField": {
+    "message": "Lägg till fält"
+  },
+  "feedEmptyDesc": {
+    "message": "Öppna Inställningar > Flöde > Redigera RSS för att konfigurera dina källor."
+  },
+  "feedErrorTitle": {
+    "message": "Flödesfel"
+  },
+  "feedErrorDesc": {
+    "message": "Kunde inte hämta eller tolka RSS-flödet. Kontrollera URL:en."
+  },
+  "btnUndo": {
+    "message": "Ångra"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Bjud mig på en kaffe"
+  },
+  "discussionsTitle": {
+    "message": "Diskussioner"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Separat bakgrundsbild per tema"
   }
 }

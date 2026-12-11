@@ -35,6 +35,11 @@ import type {
   WeatherRequestOptions,
   WeatherUnit,
 } from '@/core/shared/types';
+import {
+  setBatteryAutoPauseEnabled,
+  syncVideoPlaybackState,
+  syncWallpaperMediaRestrictions,
+} from '@/core/boot/wallpaper-render';
 
 function updateWeatherVisibility(visible: boolean, animate: boolean): void {
   if (refs.weatherWidget) refs.weatherWidget.style.display = visible ? 'flex' : 'none';
@@ -1175,6 +1180,7 @@ export function bindReduceEffectsFeature(): void {
     } else {
       document.documentElement.classList.remove('animations-disabled');
     }
+    syncVideoPlaybackState();
   };
 
   if (toggleReduceEffects) {
@@ -1271,8 +1277,10 @@ export function bindMainUiScaleFeature(options: any): void {
 }
 
 export function bindWallpaperFeature(options: any, getWallpaperEngine: () => Promise<any>): void {
+  const isVideoActive =
+    localStorage.getItem('wallpaperIsVideo') === 'true' || localStorage.getItem('wallpaperType') === 'pixabay';
   const autoColorBtn = document.querySelector('.color-preset-btn.auto-preset') as HTMLButtonElement | null;
-  if (autoColorBtn) autoColorBtn.disabled = !options.getWallpaperEnabled();
+  syncWallpaperMediaRestrictions(isVideoActive);
 
   if (refs.toggleWallpaper) {
     const isWallpaperEnabled = localStorage.getItem('wallpaperEnabled') === 'true';
@@ -1503,6 +1511,15 @@ export function bindWallpaperFeature(options: any, getWallpaperEngine: () => Pro
       if (options.setWallpaperBlur) {
         options.setWallpaperBlur('0');
       }
+    });
+  }
+
+  if (refs.toggleWallpaperBatteryPause) {
+    refs.toggleWallpaperBatteryPause.checked = localStorage.getItem('wallpaperPauseOnLowBattery') === 'true';
+    refs.toggleWallpaperBatteryPause.addEventListener('change', (event) => {
+      const target = event.target as HTMLInputElement | null;
+      if (!target) return;
+      setBatteryAutoPauseEnabled(target.checked);
     });
   }
 }

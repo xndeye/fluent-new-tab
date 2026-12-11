@@ -54,19 +54,19 @@
     "message": "Taustakuva"
   },
   "uploadOption": {
-    "message": "Lataa kuva"
+    "message": "Lataa"
   },
   "uploadBtnText": {
     "message": "Lataa"
   },
   "overlayLabel": {
-    "message": "Peittokuva"
+    "message": "Taustapeitto"
   },
   "surfaceTintLabel": {
     "message": "Pintasävy"
   },
   "fetchingImagePlaceholder": {
-    "message": "Haetaan kuvaa osoitteesta $SOURCE$...",
+    "message": "Ladataan taustakuvaa lähteestä $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Taustan sumennus"
+  },
+  "timeFormatLabel": {
+    "message": "Ajan muoto"
+  },
+  "timeFormat24": {
+    "message": "24 tuntia"
+  },
+  "timeFormat24Sec": {
+    "message": "24 tuntia sekunneilla"
+  },
+  "timeFormat12": {
+    "message": "12 tuntia"
+  },
+  "timeFormat12Sec": {
+    "message": "12 tuntia sekunneilla"
+  },
+  "timeFormatCustom": {
+    "message": "Mukautettu"
+  },
+  "customPatternLabel": {
+    "message": "Mukautettu malli"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Aikavyöhyke"
+  },
+  "timezonePlaceholder": {
+    "message": "Tietokoneen paikallinen aika"
+  },
+  "alertAirQualityBad": {
+    "message": "Huonoa ilmanlaatua (AQI: $VALUE$) odotettavissa.",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Dokumentaatio"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Opi käyttämään Fluent New Tab -laajennusta."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Tallennusvirhe"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Taustakuvan tallentaminen IndexedDB:hen epäonnistui. Selaimen tallennustila voi olla täynnä tai rajoitettu."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Keskeytä taustakuva"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Toista taustakuva"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Keskeytä akun ollessa vähissä (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Vedä kuva tai video tähän tai"
+  },
+  "readRecommendations": {
+    "message": "Lue suositukset"
+  },
+  "feedModeMinimal": {
+    "message": "Minimaalinen"
+  },
+  "feedModeExpanded": {
+    "message": "Laajennettu"
+  },
+  "feedRssTitle": {
+    "message": "Muokkaa syötteitä"
+  },
+  "feedRssUrlLabel": {
+    "message": "RSS- tai ATOM-osoite"
+  },
+  "feedAddField": {
+    "message": "Lisää kenttä"
+  },
+  "feedEmptyDesc": {
+    "message": "Avaa Asetukset > Syöte > Muokkaa RSS määrittääksesi lähteet."
+  },
+  "feedErrorTitle": {
+    "message": "Syötevirhe"
+  },
+  "feedErrorDesc": {
+    "message": "RSS-syötteen haku tai jäsennys epäonnistui. Tarkista osoite."
+  },
+  "btnUndo": {
+    "message": "Kumoa"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Tarjoa minulle kahvi"
+  },
+  "discussionsTitle": {
+    "message": "Keskustelut"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Erillinen taustakuva teeman mukaan"
   }
 }

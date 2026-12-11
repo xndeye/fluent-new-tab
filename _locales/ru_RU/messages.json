@@ -54,19 +54,19 @@
     "message": "Обои"
   },
   "uploadOption": {
-    "message": "Загрузить изображение"
+    "message": "Загрузить"
   },
   "uploadBtnText": {
     "message": "Загрузить"
   },
   "overlayLabel": {
-    "message": "Наложение изображения"
+    "message": "Наложение фона"
   },
   "surfaceTintLabel": {
     "message": "Оттенок поверхности"
   },
   "fetchingImagePlaceholder": {
-    "message": "Загрузка изображения с сайта $SOURCE$...",
+    "message": "Загрузка обоев из $SOURCE$...",
     "placeholders": {
       "source": {
         "content": "$1"
@@ -852,5 +852,113 @@
   },
   "bookmarksUnsupportedAddress": {
     "message": "This bookmark address can’t be opened here"
+  },
+  "blurLabel": {
+    "message": "Размытие фона"
+  },
+  "timeFormatLabel": {
+    "message": "Формат времени"
+  },
+  "timeFormat24": {
+    "message": "24 часа"
+  },
+  "timeFormat24Sec": {
+    "message": "24 часа с секундами"
+  },
+  "timeFormat12": {
+    "message": "12 часов"
+  },
+  "timeFormat12Sec": {
+    "message": "12 часов с секундами"
+  },
+  "timeFormatCustom": {
+    "message": "Пользовательский"
+  },
+  "customPatternLabel": {
+    "message": "Пользовательский шаблон"
+  },
+  "customPatternPlaceholder": {
+    "message": "%HH:%mm:%ss"
+  },
+  "timezoneLabel": {
+    "message": "Часовой пояс"
+  },
+  "timezonePlaceholder": {
+    "message": "Местное время ПК"
+  },
+  "alertAirQualityBad": {
+    "message": "Ожидается плохое качество воздуха (AQI: $VALUE$).",
+    "placeholders": {
+      "value": {
+        "content": "$1",
+        "example": "165"
+      }
+    }
+  },
+  "wizardFinalDocsTitle": {
+    "message": "Документация"
+  },
+  "wizardFinalDocsDesc": {
+    "message": "Узнайте, как пользоваться Fluent New Tab."
+  },
+  "wallpaperDbErrorTitle": {
+    "message": "Ошибка хранилища"
+  },
+  "wallpaperDbErrorDesc": {
+    "message": "Не удалось сохранить обои в IndexedDB. Возможно, хранилище браузера переполнено или ограничено."
+  },
+  "pauseLiveWallpaperLabel": {
+    "message": "Приостановить обои"
+  },
+  "playLiveWallpaperLabel": {
+    "message": "Воспроизвести обои"
+  },
+  "pauseOnLowBatteryLabel": {
+    "message": "Пауза при низком заряде (30%)"
+  },
+  "wallpaperDragText": {
+    "message": "Перетащите изображение или видео сюда или"
+  },
+  "readRecommendations": {
+    "message": "Читать рекомендации"
+  },
+  "feedModeMinimal": {
+    "message": "Минимальный"
+  },
+  "feedModeExpanded": {
+    "message": "Расширенный"
+  },
+  "feedRssTitle": {
+    "message": "Редактировать ленты"
+  },
+  "feedRssUrlLabel": {
+    "message": "URL RSS или ATOM"
+  },
+  "feedAddField": {
+    "message": "Добавить поле"
+  },
+  "feedEmptyDesc": {
+    "message": "Откройте Настройки > Лента > Редактировать RSS, чтобы настроить источники."
+  },
+  "feedErrorTitle": {
+    "message": "Ошибка ленты"
+  },
+  "feedErrorDesc": {
+    "message": "Не удалось загрузить или обработать RSS-ленту. Проверьте URL."
+  },
+  "btnUndo": {
+    "message": "Отменить"
+  },
+  "tabFaviconPlaceholder": {
+    "message": "https://..."
+  },
+  "bmcTitle": {
+    "message": "Угостить кофе"
+  },
+  "discussionsTitle": {
+    "message": "Обсуждения"
+  },
+  "separateWallpaperByThemeLabel": {
+    "message": "Разные обои для тем"
   }
 }
